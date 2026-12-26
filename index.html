@@ -1,0 +1,2529 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MM · Studio | Mariana Monteiro Alves — Nail Design</title>
+  <meta name="description" content="Studio de Design de Unhas Mariana Monteiro Alves (@marimanails) em Palmas - TO. Agende seu horário online." />
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0809',
+            charcoal: '#141012',
+            velvet: '#1C1619',
+            rosegold: '#E5C1B3',
+            champagne: '#C89D7C',
+            offwhite: '#F7F3F0',
+            dusty: '#B8A9A4',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          animation: {
+            'float-slow': 'floatSlow 6s ease-in-out infinite',
+            'float-delayed': 'floatSlow 7s ease-in-out 2s infinite',
+            'shimmer': 'shimmer 3s linear infinite',
+            'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.45' },
+              '50%': { opacity: '0.8' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #0A0809;
+      --bg-charcoal: #141012;
+      --accent-rosegold: #E5C1B3;
+      --accent-champagne: #C89D7C;
+      --text-primary: #F7F3F0;
+      --text-secondary: #B8A9A4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0809;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(200, 157, 124, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(229, 193, 179, 0.6);
+    }
+
+    /* Ambient Cursor Spotlight */
+    #cursor-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 650px;
+      height: 650px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 157, 124, 0.085) 0%, rgba(229, 193, 179, 0.03) 40%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    /* Glassmorphism & Spotlight Hover Cards */
+    .luxury-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(24, 19, 22, 0.85), rgba(14, 11, 13, 0.92));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(229, 193, 179, 0.14);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .luxury-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(229, 193, 179, 0.12),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .luxury-card:hover::before {
+      opacity: 1;
+    }
+
+    .luxury-card:hover {
+      border-color: rgba(229, 193, 179, 0.35);
+      box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.8), 0 0 25px -5px rgba(200, 157, 124, 0.12);
+    }
+
+    /* 3D Tilt Card Container */
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.25s ease-out, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    /* Gold Shimmer Text */
+    .text-gold-gradient {
+      background: linear-gradient(120deg, #E5C1B3 0%, #F7E3DA 45%, #C89D7C 75%, #E5C1B3 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+
+    /* Primary Rose Gold Button */
+    .btn-luxury {
+      background: linear-gradient(135deg, #E5C1B3 0%, #C89D7C 100%);
+      color: #0A0809;
+      font-weight: 600;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 8px 25px -6px rgba(200, 157, 124, 0.45);
+    }
+    .btn-luxury:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -6px rgba(229, 193, 179, 0.65);
+      filter: brightness(1.06);
+    }
+    .btn-luxury:active {
+      transform: translateY(0);
+    }
+
+    /* Dotted Menu Leader */
+    .menu-leader {
+      flex-grow: 1;
+      border-bottom: 1px dotted rgba(229, 193, 179, 0.28);
+      margin: 0 12px;
+      position: relative;
+      top: -5px;
+    }
+
+    /* Reveal Animations (IntersectionObserver) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Horizontal Carousel Scrollbar Hide */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Arch Frame */
+    .arch-frame {
+      border-radius: 220px 220px 28px 28px;
+      border: 1px solid rgba(229, 193, 179, 0.3);
+      background: linear-gradient(180deg, rgba(28, 22, 25, 0.85) 0%, rgba(10, 8, 9, 0.98) 100%);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    }
+
+    /* Step Transition */
+    .step-panel {
+      animation: fadeStep 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeStep {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes toastSlide {
+      from {
+        opacity: 0;
+        transform: translateX(24px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+
+    .toast-enter {
+      animation: toastSlide 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .drawer-backdrop {
+      background: rgba(5, 4, 5, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="selection:bg-rosegold selection:text-obsidian">
+
+  <!-- Ambient Mouse Spotlight -->
+  <div id="cursor-glow" class="hidden md:block"></div>
+
+  <!-- Live In-Site Toast Container -->
+  <div id="live-toast-container" class="fixed top-20 right-4 sm:right-6 z-[70] flex flex-col gap-3 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"></div>
+
+  <!-- Subtle Background Grain / Orbs -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full bg-champagne/5 blur-[130px]"></div>
+    <div class="absolute top-1/2 -right-40 w-[450px] h-[450px] rounded-full bg-rosegold/5 blur-[130px]"></div>
+  </div>
+
+  <!-- 1. FLOATING GLASS PILL NAVBAR -->
+  <header class="fixed top-4 left-0 right-0 z-50 px-4">
+    <nav class="max-w-4xl mx-auto bg-charcoal/80 backdrop-blur-xl border border-rosegold/20 rounded-full px-5 py-3 flex items-center justify-between shadow-[0_12px_40px_rgba(0,0,0,0.65)]">
+      <!-- Monogram -->
+      <a href="#inicio" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-full bg-gradient-to-br from-rosegold to-champagne text-obsidian font-serif font-bold text-base flex items-center justify-center tracking-tighter shadow-sm group-hover:scale-105 transition-transform">
+          MM
+        </span>
+        <span class="font-serif text-lg tracking-wide text-offwhite font-medium">
+          MM <span class="text-rosegold">·</span> Studio
+        </span>
+      </a>
+
+      <!-- Navigation Links (Desktop) -->
+      <div class="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.16em] text-dusty font-medium">
+        <a href="#modelos" class="hover:text-rosegold transition-colors">Modelos</a>
+        <a href="#valores" class="hover:text-rosegold transition-colors">Menu de Valores</a>
+        <a href="#regras" class="hover:text-rosegold transition-colors">Regras</a>
+        <a href="#local" class="hover:text-rosegold transition-colors">Local</a>
+      </div>
+
+      <!-- CTA Button -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="toggleNotificationCenter()" aria-label="Notificações da agenda" class="relative w-10 h-10 rounded-full border border-rosegold/25 bg-velvet/90 text-rosegold hover:border-rosegold/60 hover:bg-velvet transition-all flex items-center justify-center">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+          <span id="notif-badge" class="hidden -top-1 -right-1 absolute min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-r from-rosegold to-champagne text-obsidian text-[10px] font-bold flex items-center justify-center shadow">0</span>
+        </button>
+
+        <a href="#agendar" class="btn-luxury rounded-full px-4 sm:px-5 py-2 text-xs uppercase tracking-[0.14em] flex items-center gap-1.5">
+          <span>Reservar</span>
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- LIVE NOTIFICATION CENTER & STATUS TRACKER POPOVER / DRAWER -->
+  <aside id="notification-center" class="hidden fixed top-20 right-4 sm:right-6 z-[65] w-[calc(100vw-2rem)] max-w-md luxury-card border-rosegold/40 p-5 shadow-[0_25px_70px_rgba(0,0,0,0.9)]">
+    <div class="relative z-10">
+      <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-rosegold/15">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-champagne font-semibold">Central ao Vivo</span>
+          <h3 class="font-serif text-2xl text-offwhite leading-tight">Status & Notificações</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="markAllNotificationsRead()" class="text-[11px] text-rosegold hover:underline px-2 py-1">Marcar lidas</button>
+          <button type="button" onclick="toggleNotificationCenter()" aria-label="Fechar notificações" class="w-8 h-8 rounded-full border border-rosegold/20 text-dusty hover:text-offwhite flex items-center justify-center">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Client Booking Tracker -->
+      <div id="active-client-tracker" class="mb-4 p-3.5 rounded-2xl bg-obsidian/80 border border-rosegold/25">
+        <!-- Rendered dynamically via JS -->
+      </div>
+
+      <!-- Optional Tracking Code Lookup -->
+      <div class="mb-3 flex items-center gap-2">
+        <input type="text" id="client-lookup-code" placeholder="Código (ex: MM-1041)" onkeydown="if(event.key==='Enter') lookupClientBooking()" class="flex-1 px-3 py-2 rounded-xl bg-obsidian border border-rosegold/25 text-offwhite text-xs uppercase tracking-wider focus:outline-none focus:border-rosegold" />
+        <button type="button" onclick="lookupClientBooking()" class="px-3.5 py-2 rounded-xl border border-rosegold/35 bg-velvet text-rosegold hover:bg-rosegold hover:text-obsidian text-xs font-medium transition-colors">
+          Acompanhar
+        </button>
+      </div>
+
+      <!-- Notification Feed -->
+      <div id="notification-feed" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </div>
+  </aside>
+
+  <main class="relative z-10">
+
+    <!-- 2. EDITORIAL ASYMMETRIC HERO SECTION -->
+    <section id="inicio" class="min-h-screen pt-32 pb-20 md:pt-36 md:pb-28 px-5 sm:px-8 max-w-6xl mx-auto flex items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center w-full">
+        
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-7 text-center lg:text-left reveal">
+          <!-- Studio Tag -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-velvet/90 border border-rosegold/25 text-rosegold text-xs tracking-[0.18em] uppercase">
+            <span>✦ Studio de Design de Unhas · Palmas, TO</span>
+          </div>
+
+          <!-- Editorial Headline -->
+          <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-normal leading-[1.06] tracking-tight text-offwhite">
+            Suas mãos merecem <br class="hidden sm:inline" />
+            <span class="italic text-gold-gradient font-medium">ser admiradas.</span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-dusty text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+            Por <strong class="text-offwhite font-medium">Mariana Monteiro Alves</strong> (<a href="https://instagram.com/marimanails" target="_blank" rel="noopener" class="text-rosegold hover:underline">@marimanails</a>). Alongamentos com acabamento natural, curvatura impecável e resistência pensada para realçar a sua elegância.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#agendar" class="btn-luxury w-full sm:w-auto rounded-full px-8 py-4 text-sm tracking-wide flex items-center justify-center gap-2.5">
+              <span>Agendar Horário</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#modelos" class="w-full sm:w-auto rounded-full px-8 py-4 text-sm tracking-wide text-offwhite border border-rosegold/30 bg-charcoal/50 hover:bg-velvet hover:border-rosegold/60 transition-all flex items-center justify-center gap-2">
+              <span>Explorar Formatos</span>
+            </a>
+          </div>
+
+          <!-- Micro Trust Indicators -->
+          <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-dusty/80">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-rosegold"></span>
+              <span>Biossegurança Rigorosa</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-rosegold"></span>
+              <span>Produtos de Alta Performance</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-rosegold"></span>
+              <span>Horário Marcado</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Composition (Arch Frame) -->
+        <div class="lg:col-span-5 flex justify-center reveal" style="transition-delay: 150ms;">
+          <div class="relative w-full max-w-[360px]">
+            <!-- Outer Decorative Halo -->
+            <div class="absolute -inset-4 rounded-[240px_240px_36px_36px] border border-champagne/15 pointer-events-none animate-pulse-glow"></div>
+
+            <!-- Main Arch Frame -->
+            <div class="arch-frame p-6 pt-10 relative overflow-hidden animate-float-slow">
+              <!-- Inner Glow -->
+              <div class="absolute top-0 left-1/2 -translate-x-1/2 w-56 h-56 bg-rosegold/15 rounded-full blur-3xl pointer-events-none"></div>
+
+              <!-- Foto da profissional -->
+              <div class="relative z-10 flex flex-col items-center">
+                <img
+                  src="images/mariana_perfil_circular.png"
+                  alt="Mariana Monteiro Alves, nail designer do MM Studio"
+                  class="w-full max-w-[270px] aspect-square object-contain drop-shadow-[0_18px_30px_rgba(0,0,0,0.65)]"
+                  loading="eager"
+                  decoding="async"
+                />
+
+
+                <!-- Signature Caption Inside Arch -->
+                <div class="text-center mt-2 pb-2">
+                  <p class="font-serif italic text-xl text-rosegold">Mariana Monteiro Alves</p>
+                  <p class="text-[11px] uppercase tracking-[0.22em] text-dusty mt-0.5">Alta Nail Couture</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Badge -->
+            <div class="absolute -bottom-5 -left-3 sm:-left-6 bg-charcoal/95 backdrop-blur-xl border border-rosegold/35 rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-3 animate-float-delayed z-20">
+              <div class="w-9 h-9 rounded-xl bg-rosegold/15 border border-rosegold/30 flex items-center justify-center text-rosegold">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.16em] text-dusty">Atendimento Exclusivo</p>
+                <p class="text-xs font-medium text-offwhite">1503 Sul · Palmas - TO</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE HORIZONTAL SHOWCASE: MODELOS DE ALONGAMENTO -->
+    <section id="modelos" class="py-24 px-5 sm:px-8 max-w-6xl mx-auto">
+      <!-- Section Header + Carousel Controls -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <span class="text-xs uppercase tracking-[0.2em] text-champagne font-medium">✦ Arquitetura & Formato</span>
+          <h2 class="font-serif text-4xl sm:text-5xl text-offwhite mt-2">
+            Modelos de <span class="italic text-rosegold">Alongamento</span>
+          </h2>
+          <p class="text-dusty text-sm sm:text-base mt-2 max-w-lg font-light">
+            Escolha a geometria que melhor harmoniza com o formato dos seus dedos e o seu estilo pessoal.
+          </p>
+        </div>
+
+        <!-- Carousel Controls -->
+        <div class="flex items-center gap-3 self-start md:self-end">
+          <button id="prev-model" aria-label="Anterior" class="w-11 h-11 rounded-full border border-rosegold/25 bg-charcoal/80 text-rosegold hover:bg-rosegold hover:text-obsidian transition-all flex items-center justify-center">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+          </button>
+          <button id="next-model" aria-label="Próximo" class="w-11 h-11 rounded-full border border-rosegold/25 bg-charcoal/80 text-rosegold hover:bg-rosegold hover:text-obsidian transition-all flex items-center justify-center">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Interactive Cards Showcase -->
+      <div id="models-carousel" class="flex lg:grid lg:grid-cols-4 gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4">
+        
+        <!-- Card 1: Quadrado -->
+        <article class="luxury-card tilt-card min-w-[280px] sm:min-w-[300px] lg:min-w-0 snap-center p-6 flex flex-col justify-between group reveal">
+          <div class="relative z-10">
+            <!-- Top Badge -->
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full text-[11px] uppercase tracking-[0.15em] bg-rosegold/12 text-rosegold border border-rosegold/25">
+                Clássico
+              </span>
+              <span class="font-serif italic text-dusty/60 text-sm">01</span>
+            </div>
+
+            <!-- Nail Shape Visual Container (Supports custom <img> replacement) -->
+            <div class="h-48 rounded-2xl bg-obsidian/70 border border-rosegold/10 mb-6 flex items-center justify-center relative overflow-hidden group-hover:border-rosegold/30 transition-colors">
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent"></div>
+              <!-- Custom SVG Illustration: Quadrado -->
+              <img src="images/quadrada.jpeg" alt="Unhas no formato Quadrado" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            </div>
+
+            <h3 class="font-serif text-2xl text-offwhite mb-2">Quadrado</h3>
+            <p class="text-dusty text-sm leading-relaxed font-light">
+              Pontas retas e cantos levemente arredondados criam um visual sofisticado e duradouro.
+            </p>
+          </div>
+
+          <button onclick="selectModelAndScroll('Quadrado')" class="relative z-10 mt-6 w-full py-3 rounded-xl border border-rosegold/25 text-xs uppercase tracking-[0.14em] text-rosegold hover:bg-rosegold hover:text-obsidian font-medium transition-all flex items-center justify-center gap-2">
+            <span>Escolher este formato</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </article>
+
+        <!-- Card 2: Amendoado -->
+        <article class="luxury-card tilt-card min-w-[280px] sm:min-w-[300px] lg:min-w-0 snap-center p-6 flex flex-col justify-between group reveal" style="transition-delay: 80ms;">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full text-[11px] uppercase tracking-[0.15em] bg-rosegold/12 text-rosegold border border-rosegold/25">
+                Feminino
+              </span>
+              <span class="font-serif italic text-dusty/60 text-sm">02</span>
+            </div>
+
+            <div class="h-48 rounded-2xl bg-obsidian/70 border border-rosegold/10 mb-6 flex items-center justify-center relative overflow-hidden group-hover:border-rosegold/30 transition-colors">
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent"></div>
+              <!-- Custom SVG Illustration: Amendoado -->
+              <img src="images/amendoada.jpeg" alt="Unhas no formato Amendoado" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            </div>
+
+            <h3 class="font-serif text-2xl text-offwhite mb-2">Amendoado</h3>
+            <p class="text-dusty text-sm leading-relaxed font-light">
+              Formato oval que afina os dedos visualmente. Delicado e elegante para qualquer ocasião.
+            </p>
+          </div>
+
+          <button onclick="selectModelAndScroll('Amendoado')" class="relative z-10 mt-6 w-full py-3 rounded-xl border border-rosegold/25 text-xs uppercase tracking-[0.14em] text-rosegold hover:bg-rosegold hover:text-obsidian font-medium transition-all flex items-center justify-center gap-2">
+            <span>Escolher este formato</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </article>
+
+        <!-- Card 3: Bailarina -->
+        <article class="luxury-card tilt-card min-w-[280px] sm:min-w-[300px] lg:min-w-0 snap-center p-6 flex flex-col justify-between group reveal" style="transition-delay: 160ms;">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full text-[11px] uppercase tracking-[0.15em] bg-champagne/20 text-rosegold border border-champagne/40">
+                Tendência
+              </span>
+              <span class="font-serif italic text-dusty/60 text-sm">03</span>
+            </div>
+
+            <div class="h-48 rounded-2xl bg-obsidian/70 border border-rosegold/10 mb-6 flex items-center justify-center relative overflow-hidden group-hover:border-rosegold/30 transition-colors">
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent"></div>
+              <!-- Custom SVG Illustration: Bailarina -->
+              <img src="images/bailarina.jpeg" alt="Unhas no formato Bailarina" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            </div>
+
+            <h3 class="font-serif text-2xl text-offwhite mb-2">Bailarina</h3>
+            <p class="text-dusty text-sm leading-relaxed font-light">
+              Inspirado na sapatilha de ballet. Unhas longas com ponta reta e lados afunilados.
+            </p>
+          </div>
+
+          <button onclick="selectModelAndScroll('Bailarina')" class="relative z-10 mt-6 w-full py-3 rounded-xl border border-rosegold/25 text-xs uppercase tracking-[0.14em] text-rosegold hover:bg-rosegold hover:text-obsidian font-medium transition-all flex items-center justify-center gap-2">
+            <span>Escolher este formato</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </article>
+
+        <!-- Card 4: Stiletto -->
+        <article class="luxury-card tilt-card min-w-[280px] sm:min-w-[300px] lg:min-w-0 snap-center p-6 flex flex-col justify-between group reveal" style="transition-delay: 240ms;">
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-full text-[11px] uppercase tracking-[0.15em] bg-rosegold/12 text-rosegold border border-rosegold/25">
+                Ousado
+              </span>
+              <span class="font-serif italic text-dusty/60 text-sm">04</span>
+            </div>
+
+            <div class="h-48 rounded-2xl bg-obsidian/70 border border-rosegold/10 mb-6 flex items-center justify-center relative overflow-hidden group-hover:border-rosegold/30 transition-colors">
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent"></div>
+              <!-- Custom SVG Illustration: Stiletto -->
+              <img src="images/stiletto.jpeg" alt="Unhas no formato Stiletto" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            </div>
+
+            <h3 class="font-serif text-2xl text-offwhite mb-2">Stiletto</h3>
+            <p class="text-dusty text-sm leading-relaxed font-light">
+              Ponta afilada e marcante que alonga a silhueta das mãos com personalidade única.
+            </p>
+          </div>
+
+          <button onclick="selectModelAndScroll('Stiletto')" class="relative z-10 mt-6 w-full py-3 rounded-xl border border-rosegold/25 text-xs uppercase tracking-[0.14em] text-rosegold hover:bg-rosegold hover:text-obsidian font-medium transition-all flex items-center justify-center gap-2">
+            <span>Escolher este formato</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. ATELIER MENU DE SERVIÇOS & VALORES (BENTO / TWO-COLUMN EDITORIAL) -->
+    <section id="valores" class="py-24 px-5 sm:px-8 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span class="text-xs uppercase tracking-[0.2em] text-champagne font-medium">✦ Tabela de Investimento</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-offwhite mt-2">
+          Menu de <span class="italic text-rosegold">Serviços & Valores</span>
+        </h2>
+        <p class="text-dusty text-sm sm:text-base mt-3 font-light">
+          Procedimentos realizados com técnicas atualizadas, higienização rigorosa e acabamento de alta durabilidade.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        
+        <!-- Left Column: Alongamento & Blindagem -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          
+          <!-- Category 1: Alongamento de Unha -->
+          <div class="luxury-card p-7 sm:p-8 reveal">
+            <div class="relative z-10">
+              <div class="flex items-center gap-3 mb-6">
+                <span class="w-8 h-8 rounded-full bg-rosegold/10 border border-rosegold/25 flex items-center justify-center text-rosegold">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </span>
+                <h3 class="font-serif text-2xl sm:text-3xl text-offwhite">Alongamento de Unha</h3>
+              </div>
+
+              <div class="space-y-5">
+                <div class="group">
+                  <div class="flex items-baseline justify-between">
+                    <span class="text-offwhite font-medium text-base group-hover:text-rosegold transition-colors">Aplicação</span>
+                    <span class="menu-leader"></span>
+                    <span class="font-serif text-2xl text-rosegold font-semibold">R$ 200,00</span>
+                  </div>
+                  <p class="text-xs text-dusty/80 mt-1">Construção completa no formato escolhido com preparação e cutilagem.</p>
+                </div>
+
+                <div class="group">
+                  <div class="flex items-baseline justify-between">
+                    <span class="text-offwhite font-medium text-base group-hover:text-rosegold transition-colors">Manutenção</span>
+                    <span class="menu-leader"></span>
+                    <span class="font-serif text-2xl text-rosegold font-semibold">R$ 135,00</span>
+                  </div>
+                  <p class="text-xs text-dusty/80 mt-1">Nivelamento, reposição estrutural e renovação do acabamento (recomendado a cada 21 dias).</p>
+                </div>
+
+                <div class="group">
+                  <div class="flex items-baseline justify-between">
+                    <span class="text-offwhite font-medium text-base group-hover:text-rosegold transition-colors">Manutenção de outra profissional</span>
+                    <span class="menu-leader"></span>
+                    <span class="font-serif text-2xl text-rosegold font-semibold">R$ 160,00</span>
+                  </div>
+                  <p class="text-xs text-dusty/80 mt-1">Manutenção de alongamento realizado por outra profissional.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 2: Blindagem & Gel -->
+          <div class="luxury-card p-7 sm:p-8 reveal" style="transition-delay: 100ms;">
+            <div class="relative z-10">
+              <div class="flex items-center gap-3 mb-6">
+                <span class="w-8 h-8 rounded-full bg-rosegold/10 border border-rosegold/25 flex items-center justify-center text-rosegold">
+                  <i data-lucide="gem" class="w-4 h-4"></i>
+                </span>
+                <h3 class="font-serif text-2xl sm:text-3xl text-offwhite">Blindagem & Gel</h3>
+              </div>
+
+              <div class="space-y-5">
+                <div class="group">
+                  <div class="flex items-baseline justify-between">
+                    <span class="text-offwhite font-medium text-base group-hover:text-rosegold transition-colors">Banho de Gel</span>
+                    <span class="menu-leader"></span>
+                    <span class="font-serif text-2xl text-rosegold font-semibold">R$ 120,00</span>
+                  </div>
+                  <p class="text-xs text-dusty/80 mt-1">Camada protetora sobre a unha natural para evitar quebras e descamações.</p>
+                </div>
+
+                <div class="group">
+                  <div class="flex items-baseline justify-between">
+                    <span class="text-offwhite font-medium text-base group-hover:text-rosegold transition-colors">Esmaltação em Gel</span>
+                    <span class="menu-leader"></span>
+                    <span class="font-serif text-2xl text-rosegold font-semibold">R$ 110,00</span>
+                  </div>
+                  <p class="text-xs text-dusty/80 mt-1">Brilho espelhado e secagem imediata em cabine com alta fixação.</p>
+                </div>
+
+                <div class="group">
+                  <div class="flex items-baseline justify-between">
+                    <span class="text-offwhite font-medium text-base group-hover:text-rosegold transition-colors">Pedicure em Gel</span>
+                    <span class="menu-leader"></span>
+                    <span class="font-serif text-2xl text-rosegold font-semibold">R$ 100</span>
+                  </div>
+                  <p class="text-xs text-dusty/80 mt-1">Cuidado completo para os pés com esmaltação em gel duradoura.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Featured Combos Card -->
+        <div class="lg:col-span-5 reveal" style="transition-delay: 180ms;">
+          <div class="luxury-card h-full p-7 sm:p-9 border-rosegold/45 bg-gradient-to-b from-[#21181C] to-[#0E0B0D] flex flex-col justify-between relative">
+            <!-- Top Ribbon -->
+            <div class="relative z-10">
+              <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-rosegold to-champagne text-obsidian text-[11px] font-semibold uppercase tracking-[0.15em] mb-6">
+                <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+                <span>Combos Especiais</span>
+              </div>
+
+              <h3 class="font-serif text-3xl sm:text-4xl text-offwhite leading-tight">
+                Experiência Completa <br />
+                <span class="italic text-rosegold">Mãos & Pés</span>
+              </h3>
+              <p class="text-dusty text-sm mt-3 font-light leading-relaxed">
+                Combine o seu alongamento com pedicure em gel no mesmo atendimento e garanta condições exclusivas.
+              </p>
+
+              <div class="my-8 h-px bg-gradient-to-r from-rosegold/40 via-rosegold/15 to-transparent"></div>
+
+              <div class="space-y-6">
+                <div class="p-4 rounded-2xl bg-obsidian/60 border border-rosegold/20">
+                  <div class="flex items-baseline justify-between">
+                    <span class="text-offwhite font-medium text-sm sm:text-base">Combo Manicure + Pedicure (Aplicação)</span>
+                  </div>
+                  <div class="flex items-baseline justify-between mt-2">
+                    <span class="text-xs text-dusty">Aplicação + Pedicure em Gel</span>
+                    <span class="font-serif text-3xl text-rosegold font-semibold">R$ 260,00</span>
+                  </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-obsidian/60 border border-rosegold/20">
+                  <div class="flex items-baseline justify-between">
+                    <span class="text-offwhite font-medium text-sm sm:text-base">Combo Manicure + Pedicure (Manutenção)</span>
+                  </div>
+                  <div class="flex items-baseline justify-between mt-2">
+                    <span class="text-xs text-dusty">Manutenção + Pedicure em Gel</span>
+                    <span class="font-serif text-3xl text-rosegold font-semibold">R$ 200,00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10 mt-8 pt-4">
+              <a href="#agendar" class="btn-luxury w-full rounded-full py-3.5 text-xs uppercase tracking-[0.16em] flex items-center justify-center gap-2">
+                <span>Reservar Combo</span>
+                <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 5. REGRAS DO ESTÚDIO & CHECKLIST INTERATIVO DE CUIDADOS -->
+    <section id="regras" class="py-24 px-5 sm:px-8 max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-xs uppercase tracking-[0.2em] text-champagne font-medium">✦ Transparência & Durabilidade</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-offwhite mt-2">
+          Políticas & <span class="italic text-rosegold">Cuidados Essenciais</span>
+        </h2>
+      </div>
+
+      <!-- Block 1: 3 Horizontal Policy Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <!-- Policy 1 -->
+        <div class="luxury-card p-6 sm:p-7 reveal">
+          <div class="relative z-10">
+            <div class="w-11 h-11 rounded-2xl bg-rosegold/10 border border-rosegold/25 flex items-center justify-center text-rosegold mb-5">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-offwhite mb-2">Horário de Atendimento</h3>
+            <p class="text-dusty text-sm leading-relaxed font-light">
+              Atendimentos personalizados de <strong class="text-offwhite font-medium">segunda a sábado a partir das 8h30</strong>, mediante agendamento prévio.
+            </p>
+          </div>
+        </div>
+
+        <!-- Policy 2 -->
+        <div class="luxury-card p-6 sm:p-7 reveal" style="transition-delay: 90ms;">
+          <div class="relative z-10">
+            <div class="w-11 h-11 rounded-2xl bg-rosegold/10 border border-rosegold/25 flex items-center justify-center text-rosegold mb-5">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-offwhite mb-2">Sinal de Confirmação</h3>
+            <p class="text-dusty text-sm leading-relaxed font-light">
+              A reserva é garantida mediante <strong class="text-offwhite font-medium">pagamento de sinal</strong>. Há perda do sinal caso o cancelamento não seja feito com pelo menos <strong class="text-rosegold font-medium">2 dias de antecedência</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Policy 3 -->
+        <div class="luxury-card p-6 sm:p-7 reveal" style="transition-delay: 180ms;">
+          <div class="relative z-10">
+            <div class="w-11 h-11 rounded-2xl bg-rosegold/10 border border-rosegold/25 flex items-center justify-center text-rosegold mb-5">
+              <i data-lucide="hourglass" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-serif text-2xl text-offwhite mb-2">Tolerância de Atraso</h3>
+            <p class="text-dusty text-sm leading-relaxed font-light">
+              Tolerância máxima de <strong class="text-offwhite font-medium">15 minutos</strong>. Após esse tempo, o horário é cancelado automaticamente sem devolução do sinal.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Block 2: Interactive Post-Care Checklist -->
+      <div class="luxury-card p-7 sm:p-10 reveal">
+        <div class="relative z-10">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-offwhite">
+                Guia de Cuidados <span class="italic text-rosegold">Pós-Alongamento</span>
+              </h3>
+              <p class="text-dusty text-xs sm:text-sm mt-1">
+                Clique nos itens abaixo para confirmar que você conhece os 6 segredos para manter suas unhas impecáveis:
+              </p>
+            </div>
+            <div id="care-counter" class="px-4 py-2 rounded-full bg-obsidian border border-rosegold/25 text-xs text-rosegold font-medium self-start sm:self-center">
+              0 de 6 lidos
+            </div>
+          </div>
+
+          <div id="care-checklist" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Checklist items injected/handled cleanly -->
+            <button type="button" onclick="toggleCareItem(this)" class="care-item text-left p-4 rounded-2xl bg-obsidian/70 border border-rosegold/15 hover:border-rosegold/40 transition-all flex items-start gap-3.5 group">
+              <span class="care-check mt-0.5 w-5 h-5 rounded-md border border-rosegold/40 flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-obsidian opacity-0 transition-opacity"></i>
+              </span>
+              <span class="text-sm text-offwhite/90 group-hover:text-offwhite transition-colors">Não leve as unhas à boca (evite roer ou pressionar com os dentes).</span>
+            </button>
+
+            <button type="button" onclick="toggleCareItem(this)" class="care-item text-left p-4 rounded-2xl bg-obsidian/70 border border-rosegold/15 hover:border-rosegold/40 transition-all flex items-start gap-3.5 group">
+              <span class="care-check mt-0.5 w-5 h-5 rounded-md border border-rosegold/40 flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-obsidian opacity-0 transition-opacity"></i>
+              </span>
+              <span class="text-sm text-offwhite/90 group-hover:text-offwhite transition-colors">Use luvas ao manusear produtos químicos e de limpeza.</span>
+            </button>
+
+            <button type="button" onclick="toggleCareItem(this)" class="care-item text-left p-4 rounded-2xl bg-obsidian/70 border border-rosegold/15 hover:border-rosegold/40 transition-all flex items-start gap-3.5 group">
+              <span class="care-check mt-0.5 w-5 h-5 rounded-md border border-rosegold/40 flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-obsidian opacity-0 transition-opacity"></i>
+              </span>
+              <span class="text-sm text-offwhite/90 group-hover:text-offwhite transition-colors">Jamais use acetona; prefira sempre removedores sem acetona.</span>
+            </button>
+
+            <button type="button" onclick="toggleCareItem(this)" class="care-item text-left p-4 rounded-2xl bg-obsidian/70 border border-rosegold/15 hover:border-rosegold/40 transition-all flex items-start gap-3.5 group">
+              <span class="care-check mt-0.5 w-5 h-5 rounded-md border border-rosegold/40 flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-obsidian opacity-0 transition-opacity"></i>
+              </span>
+              <span class="text-sm text-offwhite/90 group-hover:text-offwhite transition-colors">Respeite o prazo de manutenção a cada 3 semanas (21 dias).</span>
+            </button>
+
+            <button type="button" onclick="toggleCareItem(this)" class="care-item text-left p-4 rounded-2xl bg-obsidian/70 border border-rosegold/15 hover:border-rosegold/40 transition-all flex items-start gap-3.5 group">
+              <span class="care-check mt-0.5 w-5 h-5 rounded-md border border-rosegold/40 flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-obsidian opacity-0 transition-opacity"></i>
+              </span>
+              <span class="text-sm text-offwhite/90 group-hover:text-offwhite transition-colors">Não remova o alongamento em casa para não danificar a lâmina natural.</span>
+            </button>
+
+            <button type="button" onclick="toggleCareItem(this)" class="care-item text-left p-4 rounded-2xl bg-obsidian/70 border border-rosegold/15 hover:border-rosegold/40 transition-all flex items-start gap-3.5 group">
+              <span class="care-check mt-0.5 w-5 h-5 rounded-md border border-rosegold/40 flex items-center justify-center shrink-0 transition-colors">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-obsidian opacity-0 transition-opacity"></i>
+              </span>
+              <span class="text-sm text-offwhite/90 group-hover:text-offwhite transition-colors">Evite excesso de água quente nas primeiras 24h após o procedimento.</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LUXURY 4-STEP BOOKING SYSTEM -->
+    <section id="agendar" class="py-24 px-5 sm:px-8 max-w-4xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <span class="text-xs uppercase tracking-[0.2em] text-champagne font-medium">✦ Experiência Personalizada</span>
+        <h2 class="font-serif text-4xl sm:text-5xl text-offwhite mt-2">
+          Reserve o seu <span class="italic text-rosegold">Horário</span>
+        </h2>
+        <p class="text-dusty text-sm sm:text-base mt-2 font-light">
+          Complete os 4 passos abaixo para enviar sua solicitação de agendamento pelo site.
+        </p>
+      </div>
+
+      <div class="luxury-card p-6 sm:p-10 reveal">
+        <div class="relative z-10">
+
+          <!-- Animated Progress Bar & Step Indicators -->
+          <div class="mb-10">
+            <div class="flex items-center justify-between text-xs uppercase tracking-[0.14em] mb-3">
+              <button type="button" onclick="goToStep(1)" class="step-label font-semibold text-rosegold transition-colors" data-step="1">1. Modelo</button>
+              <button type="button" onclick="goToStep(2)" class="step-label text-dusty transition-colors" data-step="2">2. Serviço</button>
+              <button type="button" onclick="goToStep(3)" class="step-label text-dusty transition-colors" data-step="3">3. Data & Hora</button>
+              <button type="button" onclick="goToStep(4)" class="step-label text-dusty transition-colors" data-step="4">4. Resumo</button>
+            </div>
+            <div class="w-full h-1.5 bg-obsidian rounded-full overflow-hidden border border-rosegold/10">
+              <div id="stepper-progress" class="h-full bg-gradient-to-r from-champagne to-rosegold transition-all duration-500 ease-out" style="width: 25%;"></div>
+            </div>
+          </div>
+
+          <!-- Inline Validation Toast -->
+          <div id="booking-alert" class="hidden mb-6 p-3.5 rounded-xl bg-red-950/60 border border-red-400/30 text-red-200 text-xs flex items-center gap-2.5">
+            <i data-lucide="alert-circle" class="w-4 h-4 text-red-300 shrink-0"></i>
+            <span id="booking-alert-text">Selecione uma opção para continuar.</span>
+          </div>
+
+          <!-- STEP 1: MODELO -->
+          <div id="step-1" class="step-panel">
+            <h3 class="font-serif text-2xl sm:text-3xl text-offwhite mb-2">Qual formato você deseja?</h3>
+            <p class="text-dusty text-xs sm:text-sm mb-6">Selecione o modelo de alongamento (ou escolha "Sem Alongamento" caso faça apenas gel/pedicure).</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="step1-options">
+              <!-- Options rendered via JS -->
+            </div>
+
+            <div class="mt-8 flex justify-end">
+              <button type="button" onclick="nextStep(2)" class="btn-luxury rounded-full px-8 py-3.5 text-xs uppercase tracking-[0.15em] flex items-center gap-2">
+                <span>Próximo Passo</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 2: SERVIÇO -->
+          <div id="step-2" class="step-panel hidden">
+            <h3 class="font-serif text-2xl sm:text-3xl text-offwhite mb-2">Selecione o procedimento</h3>
+            <p class="text-dusty text-xs sm:text-sm mb-6">Escolha o serviço principal desejado para o seu atendimento.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="step2-options">
+              <!-- Services rendered via JS -->
+            </div>
+
+            <div class="mt-8 flex items-center justify-between">
+              <button type="button" onclick="goToStep(1)" class="px-6 py-3 rounded-full border border-rosegold/25 text-xs uppercase tracking-[0.14em] text-dusty hover:text-offwhite transition-colors">
+                Voltar
+              </button>
+              <button type="button" onclick="nextStep(3)" class="btn-luxury rounded-full px-8 py-3.5 text-xs uppercase tracking-[0.15em] flex items-center gap-2">
+                <span>Escolher Data</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: DATA & HORÁRIO -->
+          <div id="step-3" class="step-panel hidden">
+            <h3 class="font-serif text-2xl sm:text-3xl text-offwhite mb-2">Escolha a Data e o Horário</h3>
+            <p class="text-dusty text-xs sm:text-sm mb-6">Atendimentos de segunda a sábado. Domingos são indisponíveis.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+              <!-- Date Selector -->
+              <div class="md:col-span-7">
+                <label class="block text-xs uppercase tracking-[0.15em] text-rosegold mb-3">1. Datas Disponíveis</label>
+                <div id="calendar-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 max-h-64 overflow-y-auto pr-1">
+                  <!-- Dates generated via JS -->
+                </div>
+              </div>
+
+              <!-- Time Slots -->
+              <div class="md:col-span-5">
+                <label class="block text-xs uppercase tracking-[0.15em] text-rosegold mb-3">2. Horários</label>
+                <div id="time-slots" class="grid grid-cols-2 gap-2.5">
+                  <!-- Times generated via JS -->
+                </div>
+                <p class="text-[11px] text-dusty/70 mt-3 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-dusty/40 inline-block"></span>
+                  <span>Horários riscados já estão reservados.</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-8 flex items-center justify-between">
+              <button type="button" onclick="goToStep(2)" class="px-6 py-3 rounded-full border border-rosegold/25 text-xs uppercase tracking-[0.14em] text-dusty hover:text-offwhite transition-colors">
+                Voltar
+              </button>
+              <button type="button" onclick="nextStep(4)" class="btn-luxury rounded-full px-8 py-3.5 text-xs uppercase tracking-[0.15em] flex items-center gap-2">
+                <span>Revisar Reserva</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 4: DADOS & RESUMO -->
+          <div id="step-4" class="step-panel hidden">
+            <div id="booking-form-container">
+              <h3 class="font-serif text-2xl sm:text-3xl text-offwhite mb-2">Seus Dados & Resumo</h3>
+              <p class="text-dusty text-xs sm:text-sm mb-6">Preencha seu nome e telefone para contato e envie sua solicitação pelo site.</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                <div>
+                  <label for="client-name" class="block text-xs uppercase tracking-[0.14em] text-dusty mb-2">Nome Completo *</label>
+                  <input type="text" id="client-name" placeholder="Ex: Ana Clara Silva" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-rosegold/25 text-offwhite text-sm focus:outline-none focus:border-rosegold transition-colors" />
+                </div>
+                <div>
+                  <label for="client-phone" class="block text-xs uppercase tracking-[0.14em] text-dusty mb-2">Telefone para contato *</label>
+                  <input type="tel" id="client-phone" placeholder="(63) 99999-9999" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-rosegold/25 text-offwhite text-sm focus:outline-none focus:border-rosegold transition-colors" />
+                </div>
+              </div>
+
+              <!-- Golden Summary Card -->
+              <div class="p-6 rounded-2xl bg-gradient-to-br from-[#23191D] to-[#110D0F] border border-rosegold/40 mb-6">
+                <div class="flex items-center justify-between border-b border-rosegold/15 pb-3 mb-4">
+                  <span class="text-xs uppercase tracking-[0.18em] text-rosegold font-semibold">Resumo do Agendamento</span>
+                  <span class="font-serif italic text-sm text-dusty">MM · Studio</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-y-3 text-sm">
+                  <span class="text-dusty">Formato:</span>
+                  <span id="summary-model" class="text-offwhite font-medium text-right">—</span>
+
+                  <span class="text-dusty">Procedimento:</span>
+                  <span id="summary-service" class="text-offwhite font-medium text-right">—</span>
+
+                  <span class="text-dusty">Data e Horário:</span>
+                  <span id="summary-datetime" class="text-offwhite font-medium text-right">—</span>
+
+                  <span class="text-dusty pt-2 border-t border-rosegold/15">Valor Estimado:</span>
+                  <span id="summary-price" class="font-serif text-2xl text-rosegold font-semibold text-right pt-1 border-t border-rosegold/15">—</span>
+                </div>
+              </div>
+
+              <!-- Policy Reminder Box -->
+              <div class="p-4 rounded-xl bg-obsidian/80 border border-champagne/25 text-xs text-dusty leading-relaxed mb-7 flex items-start gap-3">
+                <i data-lucide="info" class="w-4 h-4 text-rosegold shrink-0 mt-0.5"></i>
+                <p>
+                  <strong class="text-offwhite">Importante:</strong> A confirmação definitiva ocorre após o envio do <strong class="text-rosegold">sinal de reserva</strong>. Em caso de cancelamento, avise com pelo menos <strong class="text-offwhite">2 dias de antecedência</strong> para não perder o valor do sinal.
+                </p>
+              </div>
+
+              <div class="flex flex-col-reverse sm:flex-row items-center justify-between gap-4">
+                <button type="button" onclick="goToStep(3)" class="w-full sm:w-auto px-6 py-3.5 rounded-full border border-rosegold/25 text-xs uppercase tracking-[0.14em] text-dusty hover:text-offwhite transition-colors">
+                  Voltar
+                </button>
+                <button type="button" onclick="confirmBooking()" class="btn-luxury w-full sm:w-auto rounded-full px-8 py-4 text-xs uppercase tracking-[0.15em] flex items-center justify-center gap-2.5">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                  <span>Enviar solicitação</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Confirmation Success Screen -->
+            <div id="booking-success" class="hidden text-center py-6 space-y-6 step-panel">
+              <div class="w-16 h-16 rounded-full bg-rosegold/15 border border-rosegold/40 text-rosegold flex items-center justify-center mx-auto">
+                <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+              </div>
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-200 text-[11px] uppercase tracking-[0.14em] mb-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>
+                  Aguardando confirmação do estúdio
+                </span>
+                <h3 class="font-serif text-3xl sm:text-4xl text-offwhite">Solicitação Enviada!</h3>
+                <p class="text-dusty text-sm max-w-md mx-auto mt-2">
+                  A notificação do seu pedido já está ativa no site e na agenda da <strong class="text-offwhite">Mariana (@marimanails)</strong>. Você acompanhará qualquer confirmação ou ajuste aqui mesmo em tempo real.
+                </p>
+              </div>
+
+              <!-- Live Status Pill Inside Success Card -->
+              <div id="success-live-status" class="max-w-md mx-auto p-4 rounded-2xl bg-obsidian/85 border border-rosegold/25 text-left text-xs space-y-1.5">
+                <!-- Updated dynamically when studio confirms/reschedules/declines -->
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+                <button type="button" onclick="toggleNotificationCenter()" class="w-full sm:w-auto rounded-full px-6 py-3.5 text-xs uppercase tracking-[0.14em] border border-rosegold/40 bg-velvet text-rosegold hover:bg-rosegold hover:text-obsidian font-semibold transition-all flex items-center justify-center gap-2">
+                  <i data-lucide="bell-ring" class="w-4 h-4"></i>
+                  <span>Ver Status no Site</span>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-center gap-5 pt-1">
+                <a href="https://instagram.com/marimanails" target="_blank" rel="noopener" class="text-xs text-dusty hover:text-rosegold inline-flex items-center gap-1.5">
+                  <i data-lucide="instagram" class="w-3.5 h-3.5 text-rosegold"></i>
+                  <span>@marimanails</span>
+                </a>
+                <button type="button" onclick="resetBookingFlow()" class="text-xs text-dusty hover:text-rosegold underline">
+                  Fazer outro agendamento
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- STUDIO MANAGEMENT DRAWER (Firebase Authentication) -->
+  <div id="studio-drawer-backdrop" class="hidden fixed inset-0 z-[75] drawer-backdrop flex justify-end">
+    <div id="studio-drawer" class="w-full max-w-xl bg-charcoal border-l border-rosegold/30 h-full overflow-y-auto p-6 sm:p-8 shadow-2xl flex flex-col justify-between">
+      <div>
+        <!-- Drawer Header -->
+        <div class="flex items-center justify-between pb-5 mb-6 border-b border-rosegold/15">
+          <div>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-champagne font-semibold">Gestão · @marimanails</span>
+            <h3 class="font-serif text-3xl text-offwhite mt-0.5">Painel da Agenda</h3>
+          </div>
+          <button type="button" onclick="closeStudioDrawer()" aria-label="Fechar painel do estúdio" class="w-9 h-9 rounded-full border border-rosegold/25 text-dusty hover:text-offwhite flex items-center justify-center">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Firebase Authentication Gate -->
+        <div id="studio-pin-gate" class="py-8 space-y-6">
+          <div class="p-6 rounded-2xl bg-obsidian/80 border border-rosegold/25 space-y-4">
+            <div class="w-11 h-11 rounded-2xl bg-rosegold/15 border border-rosegold/30 text-rosegold flex items-center justify-center">
+              <i data-lucide="lock" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="font-serif text-2xl text-offwhite">Acesso Restrito do Estúdio</h4>
+              <p class="text-xs text-dusty mt-1 leading-relaxed">Entre com o e-mail e a senha da conta autorizada da Mariana no Firebase Authentication.</p>
+            </div>
+            <div class="space-y-2.5">
+              <label for="studio-login-email" class="block text-[11px] uppercase tracking-[0.16em] text-rosegold">E-mail</label>
+              <input type="email" id="studio-login-email" autocomplete="username" placeholder="E-mail cadastrado no Firebase" class="w-full px-4 py-3 rounded-xl bg-velvet border border-rosegold/30 text-offwhite text-sm focus:outline-none focus:border-rosegold" />
+              <label for="studio-login-password" class="block text-[11px] uppercase tracking-[0.16em] text-rosegold">Senha</label>
+              <input type="password" id="studio-login-password" autocomplete="current-password" onkeydown="if(event.key==='Enter') unlockStudioPanel()" placeholder="Senha da conta" class="w-full px-4 py-3 rounded-xl bg-velvet border border-rosegold/30 text-offwhite text-sm focus:outline-none focus:border-rosegold" />
+              <button type="button" onclick="unlockStudioPanel()" class="btn-luxury rounded-xl px-6 py-3 text-xs uppercase tracking-[0.15em] w-full">Entrar no painel</button>
+              <p id="studio-pin-error" class="hidden text-xs text-red-300 mt-2">Não foi possível entrar. Confira a conexão, o e-mail e a senha.</p>
+              <p class="text-[10px] text-dusty/70">O painel só abre para a conta administrativa autorizada.</p>
+            </div>
+            <details class="pt-3 border-t border-rosegold/15">
+              <summary class="cursor-pointer text-xs text-rosegold">Configurar Firebase neste dispositivo</summary>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
+                <input id="fb-login-api-key" type="text" placeholder="Firebase apiKey" class="px-3 py-2 rounded-lg bg-velvet border border-rosegold/20 text-offwhite text-xs" />
+                <input id="fb-login-project-id" type="text" placeholder="projectId" class="px-3 py-2 rounded-lg bg-velvet border border-rosegold/20 text-offwhite text-xs" />
+                <input id="fb-login-database-url" type="text" placeholder="databaseURL" class="px-3 py-2 rounded-lg bg-velvet border border-rosegold/20 text-offwhite text-xs sm:col-span-2" />
+                <input id="fb-login-app-id" type="text" placeholder="appId (opcional)" class="px-3 py-2 rounded-lg bg-velvet border border-rosegold/20 text-offwhite text-xs sm:col-span-2" />
+                <button type="button" onclick="saveFirebaseConfigFromLogin()" class="rounded-lg border border-rosegold/35 text-rosegold px-3 py-2 text-xs sm:col-span-2">Salvar e conectar Firebase</button>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Unlocked Studio Manager View -->
+        <div id="studio-manager-content" class="hidden space-y-6">
+          <div class="flex items-center justify-between p-3.5 rounded-2xl bg-obsidian/70 border border-rosegold/20 text-xs">
+            <div class="flex items-center gap-2">
+              <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span id="cloud-status-label" class="text-dusty">Modo Local · Configure o Firebase abaixo</span>
+            </div>
+            <button type="button" onclick="lockStudioPanel()" class="text-dusty hover:text-offwhite underline">Sair</button>
+          </div>
+
+          <!-- Cloud Config Setup Banner -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-obsidian/85 border border-rosegold/30 space-y-3.5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.18em] text-champagne font-semibold">Sincronização Real Entre Dispositivos</span>
+                <h5 class="font-serif text-xl text-offwhite mt-0.5">Conexão em Nuvem (Firebase Realtime DB)</h5>
+              </div>
+              <button type="button" onclick="toggleFirebaseConfigForm()" class="px-3 py-1.5 rounded-lg border border-rosegold/30 text-[11px] text-rosegold hover:bg-rosegold/10 transition-colors">
+                Configurar
+              </button>
+            </div>
+
+            <p class="text-[11px] text-dusty leading-relaxed">
+              Como o GitHub Pages hospeda apenas arquivos estáticos, notificações e pedidos entre diferentes celulares/navegadores precisam de um banco em nuvem em tempo real. Cole sua configuração do Firebase Realtime Database abaixo para ativar a sincronização real.
+            </p>
+
+            <div id="firebase-config-panel" class="hidden space-y-2.5 pt-2 border-t border-rosegold/15">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input type="text" id="fb-api-key" placeholder="apiKey" class="px-3 py-2 rounded-lg bg-velvet border border-rosegold/20 text-offwhite text-xs focus:outline-none focus:border-rosegold" />
+                <input type="text" id="fb-project-id" placeholder="projectId" class="px-3 py-2 rounded-lg bg-velvet border border-rosegold/20 text-offwhite text-xs focus:outline-none focus:border-rosegold" />
+                <input type="text" id="fb-database-url" placeholder="databaseURL (https://...firebaseio.com)" class="px-3 py-2 rounded-lg bg-velvet border border-rosegold/20 text-offwhite text-xs focus:outline-none focus:border-rosegold" />
+                <input type="text" id="fb-app-id" placeholder="appId" class="px-3 py-2 rounded-lg bg-velvet border border-rosegold/20 text-offwhite text-xs focus:outline-none focus:border-rosegold" />
+              </div>
+              <textarea id="fb-json-paste" rows="2" placeholder="Opcional: cole o objeto JSON do Firebase config aqui..." oninput="parseFirebaseJsonInput(this.value)" class="w-full px-3 py-2 rounded-lg bg-velvet border border-rosegold/20 text-offwhite text-[11px] focus:outline-none focus:border-rosegold"></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <button type="button" onclick="clearFirebaseConfig()" class="text-[11px] text-dusty hover:text-rose-300 underline">Usar apenas modo local</button>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="enableBrowserPushAlerts()" class="px-3 py-1.5 rounded-lg border border-rosegold/30 text-[11px] text-rosegold hover:bg-rosegold/10">Notificações do Navegador</button>
+                  <button type="button" onclick="saveAndConnectFirebase()" class="btn-luxury px-4 py-1.5 rounded-lg text-xs">Conectar Nuvem</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="studio-appointments-list" class="space-y-4">
+            <!-- Appointments rendered dynamically via JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 mt-8 border-t border-rosegold/10 flex items-center justify-between text-[11px] text-dusty/70">
+        <span>Alterações sincronizam com o calendário e notificações do site.</span>
+        <span>Palmas · TO</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. MINIMALIST LUXURY FOOTER & LOCATION -->
+  <footer id="local" class="relative z-10 border-t border-rosegold/15 bg-charcoal/60 backdrop-blur-lg pt-16 pb-12 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-rosegold/10">
+        
+        <!-- Brand Column -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-gradient-to-br from-rosegold to-champagne text-obsidian font-serif font-bold text-lg flex items-center justify-center">
+              MM
+            </span>
+            <div>
+              <p class="font-serif text-xl text-offwhite leading-none">Mariana Monteiro Alves</p>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-rosegold mt-1">Studio de Design de Unhas</p>
+            </div>
+          </div>
+          <p class="text-dusty text-sm font-light max-w-sm leading-relaxed">
+            Beleza, precisão e cuidado em cada detalhe. Atendimento exclusivo com hora marcada em Palmas - TO.
+          </p>
+          <a href="https://instagram.com/marimanails" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-rosegold hover:text-offwhite transition-colors pt-1">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+            <span>@marimanails no Instagram</span>
+          </a>
+        </div>
+
+        <!-- Location Column -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="text-xs uppercase tracking-[0.2em] text-rosegold font-semibold">Localização</h4>
+          <p class="text-offwhite text-sm flex items-start gap-2.5">
+            <i data-lucide="map-pin" class="w-4 h-4 text-rosegold shrink-0 mt-0.5"></i>
+            <span>1503 Sul, Alameda 10 · Palmas – TO</span>
+          </p>
+          <p class="text-dusty text-xs pl-6">Segunda a Sábado · A partir das 08h30</p>
+        </div>
+
+        <!-- Payment & Legal Column -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="text-xs uppercase tracking-[0.2em] text-rosegold font-semibold">Informações</h4>
+          <p class="text-offwhite text-sm flex items-center gap-2.5">
+            <i data-lucide="credit-card" class="w-4 h-4 text-rosegold shrink-0"></i>
+            <span>PIX e Cartão (com taxa)</span>
+          </p>
+          <p class="text-dusty text-xs pl-6">CNPJ 62.024.555/0001-20</p>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-dusty/70">
+        <p>© <span id="current-year"></span> MM · Studio — Mariana Monteiro Alves. Todos os direitos reservados.</p>
+        <div class="flex items-center gap-5">
+          <p class="font-serif italic text-sm text-rosegold/80">Elegância na ponta dos dedos.</p>
+          <button type="button" onclick="openStudioDrawer()" class="text-[11px] uppercase tracking-[0.14em] text-dusty/60 hover:text-rosegold transition-colors inline-flex items-center gap-1.5">
+            <i data-lucide="key-round" class="w-3 h-3"></i>
+            <span>Acesso Estúdio</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- APPLICATION LOGIC -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // 1. AMBIENT CURSOR SPOTLIGHT & CARD HOVER SPOTLIGHT
+    const cursorGlow = document.getElementById('cursor-glow');
+    document.addEventListener('mousemove', (e) => {
+      if (cursorGlow) {
+        cursorGlow.style.left = `${e.clientX}px`;
+        cursorGlow.style.top = `${e.clientY}px`;
+      }
+
+      // Update spotlight coordinates on luxury cards
+      document.querySelectorAll('.luxury-card').forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+
+    // 2. 3D TILT EFFECT ON NAIL MODEL CARDS
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        if (window.innerWidth < 1024) return; // Disable tilt on touch/mobile
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+
+    // 3. INTERSECTION OBSERVER FOR REVEAL ANIMATIONS
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // 4. HORIZONTAL CAROUSEL CONTROLS
+    const carousel = document.getElementById('models-carousel');
+    document.getElementById('prev-model').addEventListener('click', () => {
+      carousel.scrollBy({ left: -310, behavior: 'smooth' });
+    });
+    document.getElementById('next-model').addEventListener('click', () => {
+      carousel.scrollBy({ left: 310, behavior: 'smooth' });
+    });
+
+    // 5. INTERACTIVE POST-CARE CHECKLIST
+    function toggleCareItem(btn) {
+      btn.classList.toggle('checked');
+      const box = btn.querySelector('.care-check');
+      const icon = box.querySelector('svg');
+      if (btn.classList.contains('checked')) {
+        btn.classList.add('border-rosegold/50', 'bg-rosegold/10');
+        box.classList.add('bg-rosegold', 'border-rosegold');
+        if (icon) icon.classList.remove('opacity-0');
+      } else {
+        btn.classList.remove('border-rosegold/50', 'bg-rosegold/10');
+        box.classList.remove('bg-rosegold', 'border-rosegold');
+        if (icon) icon.classList.add('opacity-0');
+      }
+      const totalChecked = document.querySelectorAll('.care-item.checked').length;
+      document.getElementById('care-counter').textContent = `${totalChecked} de 6 lidos`;
+    }
+
+    // 6. REAL-TIME AGENDA, NOTIFICATIONS & 4-STEP BOOKING SYSTEM
+    const ADMIN_UID = '4OyRYgyQRPZLmYP0MhqNErLBjzv1';
+    const STORAGE_KEYS = {
+      bookings: 'marimanails_bookings_real_v1',
+      notifications: 'marimanails_notifications_real_v1',
+      lastClientBookingId: 'marimanails_last_client_booking_v1',
+      firebaseConfig: 'marimanails_firebase_config_v1'
+    };
+
+    // Public Firebase web config: available to every visitor, including private/incognito tabs.
+    // Security is enforced by Realtime Database Rules, not by hiding this client config.
+    const PUBLIC_FIREBASE_CONFIG = {
+      apiKey: 'AIzaSyAAyFzJQtcb0gY5WPl1R20nsuw7ZwCiyCE',
+      authDomain: 'marinails-7873b.firebaseapp.com',
+      databaseURL: 'https://marinails-7873b-default-rtdb.firebaseio.com',
+      projectId: 'marinails-7873b',
+      storageBucket: 'marinails-7873b.firebasestorage.app',
+      messagingSenderId: '14031257163',
+      appId: '1:14031257163:web:55ac180d54b5e8a25617ce',
+      measurementId: 'G-52PTHM1ZDR'
+    };
+
+    const studioData = {
+      models: [
+        { id: 'Quadrado', name: 'Quadrado', tag: 'Clássico' },
+        { id: 'Amendoado', name: 'Amendoado', tag: 'Feminino' },
+        { id: 'Bailarina', name: 'Bailarina', tag: 'Tendência' },
+        { id: 'Stiletto', name: 'Stiletto', tag: 'Ousado' },
+        { id: 'Sem Alongamento', name: 'Sem Alongamento', tag: 'Natural / Gel' }
+      ],
+      services: [
+        { id: 'Aplicação', name: 'Alongamento — Aplicação', price: 200 },
+        { id: 'Manutenção', name: 'Alongamento — Manutenção', price: 135 },
+        { id: 'Manutenção de outra profissional', name: 'Manutenção de outra profissional', price: 160 },
+        { id: 'Banho de Gel', name: 'Banho de Gel', price: 120 },
+        { id: 'Esmaltação em Gel', name: 'Esmaltação em Gel', price: 110 },
+        { id: 'Pedicure em Gel', name: 'Pedicure em Gel', price: 100 },
+        { id: 'Combo Aplicação', name: 'Combo Manicure + Pedicure (Aplicação)', price: 260 },
+        { id: 'Combo Manutenção', name: 'Combo Manicure + Pedicure (Manutenção)', price: 200 }
+      ],
+      timeSlots: ['08:30', '10:30', '14:00', '16:00', '18:00']
+    };
+
+    const bookingState = {
+      step: 1,
+      model: null,
+      service: null,
+      date: null,
+      dateLabel: null,
+      time: null,
+      lastCreatedId: null,
+      studioUnlocked: false,
+      reschedulingId: null,
+      cloudActive: false,
+      cloudDb: null,
+      cloudAuth: null,
+      firebaseApp: null,
+      adminAuthReady: false,
+      publicAvailability: {},
+      publicStatusRef: null,
+      authObserverInstalled: false,
+      knownBookingStatuses: {}
+    };
+
+    const weekDaysPt = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+    const monthsPt = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+
+    function formatDateLabelFromIso(isoKey) {
+      const [y, m, d] = isoKey.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return `${weekDaysPt[dt.getDay()]}, ${String(dt.getDate()).padStart(2, '0')} ${monthsPt[dt.getMonth()]}`;
+    }
+
+    function loadLocalBookings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.bookings);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalBookings(list) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(list));
+      } catch (e) {
+        console.warn('Local storage error:', e);
+      }
+    }
+
+    function loadLocalNotifications() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.notifications);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalNotifications(list) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.notifications, JSON.stringify(list));
+      } catch (e) {
+        console.warn('Local storage error:', e);
+      }
+    }
+
+    let currentBookingsCache = loadLocalBookings();
+
+    function getBookings() {
+      return currentBookingsCache;
+    }
+
+    function setBookingsData(list) {
+      currentBookingsCache = Array.isArray(list) ? list : [];
+      if (!bookingState.cloudActive) saveLocalBookings(currentBookingsCache);
+      renderCalendar();
+      renderTimeSlots();
+      renderNotificationCenter();
+      if (bookingState.studioUnlocked) {
+        renderStudioAppointments();
+      }
+    }
+
+    function getSavedFirebaseConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.firebaseConfig);
+        const saved = raw ? JSON.parse(raw) : null;
+        return (saved && saved.apiKey && saved.databaseURL) ? saved : PUBLIC_FIREBASE_CONFIG;
+      } catch (e) {
+        return PUBLIC_FIREBASE_CONFIG;
+      }
+    }
+
+    function toggleFirebaseConfigForm() {
+      const panel = document.getElementById('firebase-config-panel');
+      panel.classList.toggle('hidden');
+      const cfg = getSavedFirebaseConfig();
+      if (cfg) {
+        document.getElementById('fb-api-key').value = cfg.apiKey || '';
+        document.getElementById('fb-project-id').value = cfg.projectId || '';
+        document.getElementById('fb-database-url').value = cfg.databaseURL || '';
+        document.getElementById('fb-app-id').value = cfg.appId || '';
+      }
+    }
+
+    function parseFirebaseJsonInput(rawText) {
+      try {
+        const cleaned = rawText.replace(/^[^{]*/, '').replace(/[^}]*$/, '');
+        const obj = JSON.parse(cleaned);
+        if (obj.apiKey) document.getElementById('fb-api-key').value = obj.apiKey;
+        if (obj.projectId) document.getElementById('fb-project-id').value = obj.projectId;
+        if (obj.databaseURL) document.getElementById('fb-database-url').value = obj.databaseURL;
+        if (obj.appId) document.getElementById('fb-app-id').value = obj.appId;
+      } catch (e) {
+        // Ignore partial JSON while typing
+      }
+    }
+
+    function updateCloudStatusBadge(connected, text) {
+      const dot = document.getElementById('cloud-status-dot');
+      const label = document.getElementById('cloud-status-label');
+      if (!dot || !label) return;
+      if (connected) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        label.textContent = text || 'Nuvem Ativa · Tempo Real';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        label.textContent = text || 'Modo Local · Configure o Firebase abaixo';
+      }
+    }
+
+    function loadFirebaseSdkScript() {
+      return new Promise((resolve, reject) => {
+        if (window.firebase && window.firebase.database && window.firebase.auth) {
+          resolve(window.firebase);
+          return;
+        }
+        const existing = document.getElementById('firebase-compat-rtdb-sdk');
+        if (existing) {
+          existing.addEventListener('load', () => resolve(window.firebase));
+          existing.addEventListener('error', reject);
+          return;
+        }
+        const s1 = document.createElement('script');
+        s1.id = 'firebase-compat-rtdb-sdk';
+        s1.src = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js';
+        s1.onload = () => {
+          const s2 = document.createElement('script');
+          s2.src = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js';
+          s2.onload = () => {
+            const s3 = document.createElement('script');
+            s3.src = 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js';
+            s3.onload = () => resolve(window.firebase);
+            s3.onerror = reject;
+            document.head.appendChild(s3);
+          };
+          s2.onerror = reject;
+          document.head.appendChild(s2);
+        };
+        s1.onerror = reject;
+        document.head.appendChild(s1);
+      });
+    }
+
+    async function connectFirebaseRealtime(cfg) {
+      if (!cfg || !cfg.databaseURL || !cfg.apiKey) {
+        bookingState.cloudActive = false;
+        updateCloudStatusBadge(false);
+        return;
+      }
+
+      try {
+        const fb = await loadFirebaseSdkScript();
+        const appName = 'marimanails_studio_app';
+        const existingApp = fb.apps.find((a) => a.name === appName);
+        const app = existingApp || fb.initializeApp(cfg, appName);
+        bookingState.firebaseApp = app;
+        bookingState.cloudDb = app.database();
+        bookingState.cloudAuth = app.auth();
+        bookingState.cloudActive = true;
+        updateCloudStatusBadge(true, 'Nuvem conectada · Aguardando acesso administrativo');
+
+        if (!bookingState.authObserverInstalled) {
+          bookingState.authObserverInstalled = true;
+          bookingState.cloudAuth.onAuthStateChanged(async (user) => {
+            if (user && user.uid === ADMIN_UID) {
+              bookingState.studioUnlocked = true;
+              bookingState.adminAuthReady = true;
+              document.getElementById('studio-pin-error')?.classList.add('hidden');
+              updateCloudStatusBadge(true, 'Painel autenticado · Sincronização em tempo real');
+              syncStudioGateView();
+              attachAdminRealtimeListeners();
+            } else {
+              if (user) await bookingState.cloudAuth.signOut();
+              bookingState.studioUnlocked = false;
+              bookingState.adminAuthReady = false;
+              if (bookingState.cloudDb) {
+                bookingState.cloudDb.ref('marimanails/bookings').off();
+                bookingState.cloudDb.ref('marimanails/notifications').off();
+              }
+              bookingState.knownBookingStatuses = {};
+              setBookingsData([]);
+              updateCloudStatusBadge(true, 'Nuvem conectada · Painel bloqueado');
+              syncStudioGateView();
+            }
+          });
+        }
+
+        // Public status lookup is intentionally limited to non-sensitive fields.
+        const lastId = localStorage.getItem(STORAGE_KEYS.lastClientBookingId);
+        if (lastId) watchPublicBookingStatus(lastId);
+        bookingState.cloudDb.ref('marimanails/publicAvailability').on('value', (snap) => {
+          bookingState.publicAvailability = snap.val() || {};
+          renderCalendar();
+          renderTimeSlots();
+        });
+      } catch (err) {
+        bookingState.cloudActive = false;
+        updateCloudStatusBadge(false, 'Falha na conexão · Verifique Firebase e regras');
+        dispatchRealNotification({ title: 'Aviso de conexão', detail: 'Não foi possível conectar ao Firebase. Verifique a configuração e as regras do banco.', badge: 'Nuvem', tone: 'amber' });
+        console.error('Firebase connection error:', err);
+      }
+    }
+
+    function attachAdminRealtimeListeners() {
+      if (!bookingState.cloudDb || !bookingState.adminAuthReady) return;
+      const db = bookingState.cloudDb;
+      db.ref('marimanails/bookings').off();
+      db.ref('marimanails/notifications').off();
+
+      db.ref('marimanails/bookings').on('value', (snap) => {
+        const val = snap.val() || {};
+        const list = Object.values(val).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        list.forEach((item) => {
+          const prevStatus = bookingState.knownBookingStatuses[item.id];
+          if (!prevStatus && item.status === 'pending') {
+            dispatchRealNotification({ bookingId: item.id, title: 'Novo pedido de agendamento', detail: `${item.clientName} solicitou ${item.serviceName} (${item.model}) para ${item.dateLabel} às ${item.time}.`, badge: 'Novo Pedido', tone: 'amber' });
+          } else if (prevStatus && prevStatus !== item.status) {
+            const meta = item.status === 'confirmed'
+              ? { title: 'Agendamento confirmado pela Mariana!', badge: 'Confirmado', tone: 'emerald' }
+              : item.status === 'rescheduled'
+                ? { title: 'Horário ajustado pelo estúdio', badge: 'Ajustado', tone: 'rosegold' }
+                : item.status === 'declined'
+                  ? { title: 'Solicitação não confirmada', badge: 'Recusado', tone: 'rose' } : null;
+            if (meta) dispatchRealNotification({ bookingId: item.id, ...meta, detail: `${item.clientName} · ${item.dateLabel} às ${item.time}.` });
+          }
+          bookingState.knownBookingStatuses[item.id] = item.status;
+        });
+        setBookingsData(list);
+        publishPublicAvailability(list).catch((e) => console.error('Availability sync failed:', e));
+      });
+
+      db.ref('marimanails/notifications').limitToLast(25).on('value', (snap) => {
+        const val = snap.val() || {};
+        const cloudNotifs = Object.values(val).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        saveLocalNotifications(cloudNotifs);
+        renderNotificationCenter();
+      });
+    }
+
+    function watchPublicBookingStatus(id) {
+      if (!bookingState.cloudDb || !id) return;
+      if (bookingState.publicStatusRef) bookingState.publicStatusRef.off();
+      bookingState.publicStatusRef = bookingState.cloudDb.ref(`marimanails/publicBookingStatus/${id}`);
+      bookingState.publicStatusRef.on('value', (snap) => {
+        const status = snap.val();
+        if (status) {
+          const publicBooking = { id, ...status };
+          const current = getBookings().filter((b) => b.id !== id);
+          setBookingsData([publicBooking, ...current]);
+        }
+      });
+    }
+
+    async function publishPublicAvailability(bookings) {
+      if (!bookingState.cloudDb || !bookingState.adminAuthReady) return;
+      const availability = {};
+      bookings.forEach((b) => {
+        if (['pending', 'confirmed', 'rescheduled'].includes(b.status) && b.date && b.time) {
+          if (!availability[b.date]) availability[b.date] = [];
+          if (!availability[b.date].includes(b.time)) availability[b.date].push(b.time);
+        }
+      });
+      await bookingState.cloudDb.ref('marimanails/publicAvailability').set(availability);
+    }
+
+    async function updatePublicBookingStatus(id, booking) {
+      if (!bookingState.cloudDb || !bookingState.adminAuthReady) return;
+      const publicData = {
+        status: booking.status,
+        date: booking.date,
+        dateLabel: booking.dateLabel,
+        time: booking.time,
+        serviceName: booking.serviceName,
+        model: booking.model,
+        price: booking.price,
+        updatedAt: booking.updatedAt || ''
+      };
+      await bookingState.cloudDb.ref(`marimanails/publicBookingStatus/${id}`).update(publicData);
+    }
+
+    async function saveFirebaseConfigFromLogin() {
+      const cfg = {
+        apiKey: document.getElementById('fb-login-api-key').value.trim(),
+        projectId: document.getElementById('fb-login-project-id').value.trim(),
+        databaseURL: document.getElementById('fb-login-database-url').value.trim(),
+        appId: document.getElementById('fb-login-app-id').value.trim()
+      };
+      if (!cfg.apiKey || !cfg.databaseURL) {
+        dispatchRealNotification({ title: 'Configuração incompleta', detail: 'Informe pelo menos apiKey e databaseURL.', badge: 'Firebase', tone: 'amber' });
+        return;
+      }
+      localStorage.setItem(STORAGE_KEYS.firebaseConfig, JSON.stringify(cfg));
+      await connectFirebaseRealtime(cfg);
+    }
+
+    async function saveAndConnectFirebase() {
+      const cfg = {
+        apiKey: document.getElementById('fb-api-key').value.trim(),
+        projectId: document.getElementById('fb-project-id').value.trim(),
+        databaseURL: document.getElementById('fb-database-url').value.trim(),
+        appId: document.getElementById('fb-app-id').value.trim()
+      };
+
+      if (!cfg.databaseURL || !cfg.apiKey) {
+        dispatchRealNotification({
+          title: 'Campos obrigatórios',
+          detail: 'Preencha pelo menos apiKey e databaseURL do Firebase Realtime Database.',
+          badge: 'Configuração',
+          tone: 'amber'
+        });
+        return;
+      }
+
+      localStorage.setItem(STORAGE_KEYS.firebaseConfig, JSON.stringify(cfg));
+      await connectFirebaseRealtime(cfg);
+    }
+
+    function clearFirebaseConfig() {
+      localStorage.removeItem(STORAGE_KEYS.firebaseConfig);
+      bookingState.cloudActive = false;
+      bookingState.cloudDb = null;
+      updateCloudStatusBadge(false);
+      renderNotificationCenter();
+    }
+
+    async function enableBrowserPushAlerts() {
+      if (!('Notification' in window)) {
+        dispatchRealNotification({
+          title: 'Navegador sem suporte',
+          detail: 'Este navegador não suporta notificações nativas da área de trabalho.',
+          badge: 'Notificações',
+          tone: 'amber'
+        });
+        return;
+      }
+
+      const perm = await Notification.requestPermission();
+      if (perm === 'granted') {
+        dispatchRealNotification({
+          title: 'Notificações do navegador ativadas',
+          detail: 'Você receberá alertas mesmo quando estiver em outra aba.',
+          badge: 'Ativo',
+          tone: 'emerald'
+        });
+      } else {
+        dispatchRealNotification({
+          title: 'Permissão não concedida',
+          detail: 'Os avisos dentro do site continuam disponíveis enquanto a página estiver aberta.',
+          badge: 'Aviso',
+          tone: 'amber'
+        });
+      }
+    }
+
+    function getOccupiedSlotsMap() {
+      if (bookingState.cloudActive && !bookingState.adminAuthReady) return bookingState.publicAvailability || {};
+      const map = {};
+      getBookings().forEach((b) => {
+        if (b.status === 'confirmed' || b.status === 'rescheduled' || b.status === 'pending') {
+          if (!map[b.date]) map[b.date] = [];
+          if (!map[b.date].includes(b.time)) {
+            map[b.date].push(b.time);
+          }
+        }
+      });
+      return map;
+    }
+
+    function dispatchRealNotification({ bookingId = null, title, detail, badge = 'Atualização', tone = 'rosegold' }) {
+      const now = Date.now();
+      const item = {
+        id: `N-${now}-${Math.floor(Math.random() * 1000)}`,
+        bookingId,
+        title,
+        detail,
+        badge,
+        tone,
+        read: false,
+        createdAt: now,
+        timestamp: new Date(now).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+      };
+
+      if (bookingState.cloudActive && bookingState.cloudDb && bookingState.adminAuthReady) {
+        bookingState.cloudDb.ref(`marimanails/notifications/${item.id}`).set(item);
+      } else {
+        const current = loadLocalNotifications();
+        current.unshift(item);
+        saveLocalNotifications(current.slice(0, 25));
+      }
+
+      renderNotificationCenter();
+
+      // In-site toast
+      const container = document.getElementById('live-toast-container');
+      if (container) {
+        const toneBorder =
+          tone === 'emerald' ? 'border-emerald-400/40' :
+          tone === 'amber' ? 'border-amber-400/40' :
+          tone === 'rose' ? 'border-rose-400/40' : 'border-rosegold/45';
+
+        const toast = document.createElement('div');
+        toast.className = `pointer-events-auto toast-enter luxury-card ${toneBorder} p-4 shadow-[0_18px_45px_rgba(0,0,0,0.85)]`;
+        toast.innerHTML = `
+          <div class="relative z-10 flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-rosegold/15 border border-rosegold/30 text-rosegold flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="bell-ring" class="w-4 h-4"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] uppercase tracking-[0.15em] text-rosegold font-semibold">${badge}</span>
+                <button type="button" onclick="this.closest('.toast-enter').remove()" class="text-dusty hover:text-offwhite text-xs">✕</button>
+              </div>
+              <p class="text-xs font-semibold text-offwhite mt-0.5">${title}</p>
+              <p class="text-[11px] text-dusty mt-0.5 leading-snug">${detail}</p>
+            </div>
+          </div>
+        `;
+        container.appendChild(toast);
+        lucide.createIcons();
+
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateX(16px)';
+          toast.style.transition = 'all 0.3s ease';
+          setTimeout(() => toast.remove(), 320);
+        }, 5500);
+      }
+
+      // Native OS/Browser notification if permitted
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(`MM · Studio — ${title}`, { body: detail });
+        } catch (e) {
+          // Ignore if blocked in iframe context
+        }
+      }
+    }
+
+    function toggleNotificationCenter() {
+      const panel = document.getElementById('notification-center');
+      panel.classList.toggle('hidden');
+      renderNotificationCenter();
+    }
+
+    function markAllNotificationsRead() {
+      const current = loadLocalNotifications().map((n) => ({ ...n, read: true }));
+      saveLocalNotifications(current);
+      if (bookingState.cloudActive && bookingState.cloudDb && bookingState.adminAuthReady) {
+        current.forEach((n) => {
+          bookingState.cloudDb.ref(`marimanails/notifications/${n.id}/read`).set(true);
+        });
+      }
+      renderNotificationCenter();
+    }
+
+    async function lookupClientBooking() {
+      const input = document.getElementById('client-lookup-code');
+      const code = (input.value || '').trim().toUpperCase();
+      if (!code) return;
+      if (bookingState.cloudActive && bookingState.cloudDb) {
+        try {
+          const snap = await bookingState.cloudDb.ref(`marimanails/publicBookingStatus/${code}`).once('value');
+          const status = snap.val();
+          if (status) {
+            localStorage.setItem(STORAGE_KEYS.lastClientBookingId, code);
+            const current = getBookings().filter((b) => b.id !== code);
+            setBookingsData([{ id: code, ...status }, ...current]);
+            watchPublicBookingStatus(code);
+          } else {
+            dispatchRealNotification({ title: 'Código não encontrado', detail: `Nenhum agendamento encontrado com o código ${code}.`, badge: 'Consulta', tone: 'amber' });
+          }
+        } catch (err) {
+          dispatchRealNotification({ title: 'Consulta indisponível', detail: 'Não foi possível consultar agora. Tente novamente em instantes.', badge: 'Consulta', tone: 'amber' });
+        }
+        return;
+      }
+      const found = getBookings().find((b) => b.id.toUpperCase() === code);
+      if (found) {
+        localStorage.setItem(STORAGE_KEYS.lastClientBookingId, found.id);
+        renderNotificationCenter();
+      } else {
+        dispatchRealNotification({ title: 'Código não encontrado', detail: `Nenhum agendamento encontrado com o código ${code}.`, badge: 'Consulta', tone: 'amber' });
+      }
+    }
+
+    function getStatusMeta(status) {
+      if (status === 'confirmed') {
+        return {
+          label: 'Agendamento confirmado pela Mariana!',
+          pill: 'Confirmado',
+          pillClass: 'bg-emerald-500/15 text-emerald-200 border-emerald-400/35'
+        };
+      }
+      if (status === 'rescheduled') {
+        return {
+          label: 'Horário ajustado pelo estúdio',
+          pill: 'Ajustado',
+          pillClass: 'bg-rosegold/20 text-rosegold border-rosegold/45'
+        };
+      }
+      if (status === 'declined') {
+        return {
+          label: 'Solicitação não confirmada',
+          pill: 'Recusado',
+          pillClass: 'bg-rose-500/15 text-rose-200 border-rose-400/35'
+        };
+      }
+      return {
+        label: 'Aguardando confirmação do estúdio',
+        pill: 'Pendente',
+        pillClass: 'bg-amber-500/15 text-amber-200 border-amber-400/35'
+      };
+    }
+
+    function renderNotificationCenter() {
+      const notifications = loadLocalNotifications();
+      const bookings = getBookings();
+      const unreadCount = notifications.filter((n) => !n.read).length;
+      const badgeEl = document.getElementById('notif-badge');
+
+      if (badgeEl) {
+        if (unreadCount > 0) {
+          badgeEl.textContent = unreadCount;
+          badgeEl.classList.remove('hidden');
+        } else {
+          badgeEl.classList.add('hidden');
+        }
+      }
+
+      // Active Client Booking Tracker (only when a real booking exists)
+      const trackerEl = document.getElementById('active-client-tracker');
+      const lastId = localStorage.getItem(STORAGE_KEYS.lastClientBookingId);
+      const trackedBooking = bookings.find((b) => b.id === lastId) || (!bookingState.cloudActive ? bookings[0] : null);
+
+      if (trackerEl) {
+        if (!trackedBooking) {
+          trackerEl.innerHTML = `
+            <p class="text-[10px] uppercase tracking-[0.16em] text-dusty">Acompanhamento Real</p>
+            <p class="text-xs text-dusty mt-1">Nenhum pedido registrado ainda. Faça uma reserva no site para acompanhar o status aqui.</p>
+          `;
+        } else {
+          const meta = getStatusMeta(trackedBooking.status);
+          trackerEl.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-[10px] uppercase tracking-[0.16em] text-dusty">Código · ${trackedBooking.id}</span>
+              <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-medium ${meta.pillClass}">${meta.pill}</span>
+            </div>
+            <p class="text-xs font-semibold text-offwhite">${meta.label}</p>
+            <p class="text-[11px] text-dusty mt-0.5">${trackedBooking.clientName} — ${trackedBooking.serviceName} (${trackedBooking.model})</p>
+            <p class="text-[11px] text-rosegold mt-1">${trackedBooking.dateLabel} às ${trackedBooking.time} · R$ ${trackedBooking.price}</p>
+          `;
+        }
+      }
+
+      const successBox = document.getElementById('success-live-status');
+      if (successBox && trackedBooking) {
+        const meta = getStatusMeta(trackedBooking.status);
+        successBox.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-dusty">Código: <strong class="text-offwhite">${trackedBooking.id}</strong></span>
+            <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-semibold ${meta.pillClass}">${meta.pill}</span>
+          </div>
+          <p class="text-offwhite font-medium">${meta.label}</p>
+          <p class="text-dusty">${trackedBooking.dateLabel} às ${trackedBooking.time} · ${trackedBooking.model} (${trackedBooking.serviceName})</p>
+        `;
+      }
+
+      const feedEl = document.getElementById('notification-feed');
+      if (!feedEl) return;
+
+      if (!notifications.length) {
+        feedEl.innerHTML = `
+          <div class="p-4 rounded-xl bg-obsidian/50 border border-rosegold/10 text-center">
+            <p class="text-xs text-dusty">Nenhuma notificação ainda.</p>
+            <p class="text-[11px] text-dusty/70 mt-1">As notificações reais aparecem aqui assim que um pedido é feito ou atualizado.</p>
+          </div>
+        `;
+        return;
+      }
+
+      feedEl.innerHTML = notifications.map((n) => `
+        <div class="p-3 rounded-xl border ${n.read ? 'bg-obsidian/45 border-rosegold/10 opacity-75' : 'bg-velvet/90 border-rosegold/30'} transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] uppercase tracking-[0.14em] text-rosegold font-semibold">${n.badge}</span>
+            <span class="text-[10px] text-dusty/70">${n.timestamp}</span>
+          </div>
+          <p class="text-xs font-medium text-offwhite mt-1">${n.title}</p>
+          <p class="text-[11px] text-dusty mt-0.5 leading-snug">${n.detail}</p>
+        </div>
+      `).join('');
+    }
+
+    // Render Step 1: Models
+    function renderStep1() {
+      const container = document.getElementById('step1-options');
+      container.innerHTML = studioData.models.map((m) => {
+        const selected = bookingState.model === m.id;
+        return `
+          <button type="button" onclick="chooseModel('${m.id}')"
+            class="p-4 rounded-2xl border text-left transition-all flex items-center justify-between ${
+              selected
+                ? 'bg-rosegold/15 border-rosegold text-offwhite shadow-[0_0_20px_rgba(229,193,179,0.18)]'
+                : 'bg-obsidian/70 border-rosegold/15 text-dusty hover:border-rosegold/40 hover:text-offwhite'
+            }">
+            <div>
+              <p class="font-serif text-xl text-offwhite">${m.name}</p>
+              <span class="text-[11px] uppercase tracking-[0.14em] text-rosegold">${m.tag}</span>
+            </div>
+            <span class="w-5 h-5 rounded-full border flex items-center justify-center ${
+              selected ? 'border-rosegold bg-rosegold text-obsidian' : 'border-rosegold/30'
+            }">
+              ${selected ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+            </span>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function chooseModel(modelId) {
+      bookingState.model = modelId;
+      hideAlert();
+      renderStep1();
+    }
+
+    function selectModelAndScroll(modelName) {
+      bookingState.model = modelName;
+      renderStep1();
+      goToStep(2);
+      document.getElementById('agendar').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Render Step 2: Services
+    function renderStep2() {
+      const container = document.getElementById('step2-options');
+      container.innerHTML = studioData.services.map((s) => {
+        const selected = bookingState.service && bookingState.service.id === s.id;
+        return `
+          <button type="button" onclick="chooseService('${s.id}')"
+            class="p-4 rounded-2xl border text-left transition-all flex items-center justify-between gap-3 ${
+              selected
+                ? 'bg-rosegold/15 border-rosegold text-offwhite shadow-[0_0_20px_rgba(229,193,179,0.18)]'
+                : 'bg-obsidian/70 border-rosegold/15 text-dusty hover:border-rosegold/40 hover:text-offwhite'
+            }">
+            <div>
+              <p class="text-sm font-medium text-offwhite">${s.name}</p>
+              <p class="font-serif text-xl text-rosegold mt-0.5">R$ ${s.price}</p>
+            </div>
+            <span class="w-5 h-5 rounded-full border shrink-0 flex items-center justify-center ${
+              selected ? 'border-rosegold bg-rosegold text-obsidian' : 'border-rosegold/30'
+            }">
+              ${selected ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+            </span>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function chooseService(serviceId) {
+      bookingState.service = studioData.services.find((s) => s.id === serviceId);
+      hideAlert();
+      renderStep2();
+    }
+
+    // Render Step 3: Calendar & Time Slots synced with live studio bookings
+    function renderCalendar() {
+      const grid = document.getElementById('calendar-grid');
+      const today = new Date();
+      let html = '';
+
+      for (let i = 0; i < 16; i++) {
+        const d = new Date(today);
+        d.setDate(today.getDate() + i);
+        const dayOfWeek = d.getDay();
+        const isSunday = dayOfWeek === 0;
+        const isoKey = d.toISOString().split('T')[0];
+        const dayNum = String(d.getDate()).padStart(2, '0');
+        const monthName = monthsPt[d.getMonth()];
+        const label = `${weekDaysPt[dayOfWeek]}, ${dayNum} ${monthName}`;
+        const isSelected = bookingState.date === isoKey;
+
+        if (isSunday) {
+          html += `
+            <div class="p-2.5 rounded-xl bg-obsidian/30 border border-white/5 text-center opacity-35 cursor-not-allowed select-none">
+              <p class="text-[10px] uppercase tracking-wider text-dusty">Dom</p>
+              <p class="font-serif text-lg text-dusty">${dayNum}</p>
+              <p class="text-[10px] text-dusty">Fechado</p>
+            </div>
+          `;
+        } else {
+          html += `
+            <button type="button" onclick="chooseDate('${isoKey}', '${label}')"
+              class="p-2.5 rounded-xl border text-center transition-all ${
+                isSelected
+                  ? 'bg-rosegold text-obsidian border-rosegold font-semibold shadow-md'
+                  : 'bg-obsidian/80 border-rosegold/15 text-offwhite hover:border-rosegold/45'
+              }">
+              <p class="text-[10px] uppercase tracking-wider ${isSelected ? 'text-obsidian/80' : 'text-rosegold'}">${weekDaysPt[dayOfWeek]}</p>
+              <p class="font-serif text-xl leading-tight">${dayNum}</p>
+              <p class="text-[10px] ${isSelected ? 'text-obsidian/80' : 'text-dusty'}">${monthName}</p>
+            </button>
+          `;
+        }
+      }
+      grid.innerHTML = html;
+    }
+
+    function chooseDate(isoKey, label) {
+      bookingState.date = isoKey;
+      bookingState.dateLabel = label;
+      bookingState.time = null;
+      hideAlert();
+      renderCalendar();
+      renderTimeSlots();
+    }
+
+    function renderTimeSlots() {
+      const container = document.getElementById('time-slots');
+      if (!bookingState.date) {
+        container.innerHTML = `<p class="col-span-2 text-xs text-dusty/70 py-4">Selecione uma data ao lado para ver os horários.</p>`;
+        return;
+      }
+
+      const occupied = getOccupiedSlotsMap()[bookingState.date] || [];
+      container.innerHTML = studioData.timeSlots.map((time) => {
+        const isOccupied = occupied.includes(time);
+        const isSelected = bookingState.time === time;
+
+        if (isOccupied) {
+          return `
+            <div class="py-3 px-3 rounded-xl bg-obsidian/40 border border-white/5 text-center text-xs text-dusty/40 line-through cursor-not-allowed" title="Horário já reservado">
+              ${time}
+            </div>
+          `;
+        }
+
+        return `
+          <button type="button" onclick="chooseTime('${time}')"
+            class="py-3 px-3 rounded-xl border text-xs font-medium transition-all ${
+              isSelected
+                ? 'bg-rosegold text-obsidian border-rosegold font-semibold'
+                : 'bg-obsidian/80 border-rosegold/20 text-offwhite hover:border-rosegold/50'
+            }">
+            ${time}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function chooseTime(time) {
+      bookingState.time = time;
+      hideAlert();
+      renderTimeSlots();
+    }
+
+    function showAlert(msg) {
+      const alertBox = document.getElementById('booking-alert');
+      document.getElementById('booking-alert-text').textContent = msg;
+      alertBox.classList.remove('hidden');
+    }
+
+    function hideAlert() {
+      document.getElementById('booking-alert').classList.add('hidden');
+    }
+
+    function nextStep(targetStep) {
+      hideAlert();
+      if (targetStep === 2 && !bookingState.model) {
+        showAlert('Por favor, selecione o formato desejado antes de avançar.');
+        return;
+      }
+      if (targetStep === 3 && !bookingState.service) {
+        showAlert('Por favor, selecione um procedimento antes de escolher a data.');
+        return;
+      }
+      if (targetStep === 4 && (!bookingState.date || !bookingState.time)) {
+        showAlert('Selecione uma data e um horário disponível para continuar.');
+        return;
+      }
+      goToStep(targetStep);
+    }
+
+    function goToStep(stepNumber) {
+      if (stepNumber > 1 && !bookingState.model) return;
+      if (stepNumber > 2 && !bookingState.service) return;
+      if (stepNumber > 3 && (!bookingState.date || !bookingState.time)) return;
+
+      bookingState.step = stepNumber;
+      hideAlert();
+
+      for (let i = 1; i <= 4; i++) {
+        const panel = document.getElementById(`step-${i}`);
+        if (i === stepNumber) {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('stepper-progress').style.width = `${stepNumber * 25}%`;
+      document.querySelectorAll('.step-label').forEach((lbl) => {
+        const s = Number(lbl.dataset.step);
+        if (s <= stepNumber) {
+          lbl.classList.add('text-rosegold', 'font-semibold');
+          lbl.classList.remove('text-dusty');
+        } else {
+          lbl.classList.remove('text-rosegold', 'font-semibold');
+          lbl.classList.add('text-dusty');
+        }
+      });
+
+      if (stepNumber === 4) {
+        updateSummary();
+      }
+    }
+
+    function updateSummary() {
+      document.getElementById('summary-model').textContent = bookingState.model || '—';
+      document.getElementById('summary-service').textContent = bookingState.service ? bookingState.service.name : '—';
+      document.getElementById('summary-datetime').textContent = `${bookingState.dateLabel} às ${bookingState.time}`;
+      document.getElementById('summary-price').textContent = bookingState.service ? `R$ ${bookingState.service.price}` : '—';
+    }
+
+    document.getElementById('client-phone').addEventListener('input', (e) => {
+      let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 6) {
+        v = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+      } else if (v.length > 2) {
+        v = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+      } else if (v.length > 0) {
+        v = `(${v}`;
+      }
+      e.target.value = v;
+    });
+
+    // Confirm Booking -> Write booking record to cloud/local + dispatch site notification
+    async function confirmBooking() {
+      const name = document.getElementById('client-name').value.trim();
+      const phone = document.getElementById('client-phone').value.trim();
+      if (name.length < 3) { showAlert('Por favor, informe seu nome completo.'); return; }
+      if (phone.replace(/\D/g, '').length < 10) { showAlert('Por favor, informe um telefone válido com DDD.'); return; }
+      if (!bookingState.service || !bookingState.date || !bookingState.time || !bookingState.model) { showAlert('Complete todas as etapas do agendamento.'); return; }
+
+      const now = Date.now();
+      const randomPart = (window.crypto && crypto.randomUUID) ? crypto.randomUUID().replace(/-/g, '').slice(0, 12).toUpperCase() : Math.random().toString(36).slice(2, 14).toUpperCase();
+      const newBooking = {
+        id: `MM-${randomPart}`, clientName: name, clientPhone: phone,
+        model: bookingState.model, serviceName: bookingState.service.name, price: bookingState.service.price,
+        date: bookingState.date, dateLabel: bookingState.dateLabel, time: bookingState.time,
+        status: 'pending', createdAt: now, updatedAt: 'Aguardando confirmação do estúdio'
+      };
+
+      const publicStatus = {
+        status: 'pending', date: newBooking.date, dateLabel: newBooking.dateLabel,
+        time: newBooking.time, serviceName: newBooking.serviceName, model: newBooking.model,
+        price: newBooking.price, updatedAt: newBooking.updatedAt
+      };
+
+      try {
+        if (!bookingState.cloudActive || !bookingState.cloudDb) {
+          showAlert('A conexão com o sistema de agendamento não está disponível. Atualize a página e tente novamente.');
+          return;
+        }
+        await bookingState.cloudDb.ref(`marimanails/bookings/${newBooking.id}`).set(newBooking);
+        await bookingState.cloudDb.ref(`marimanails/publicBookingStatus/${newBooking.id}`).set(publicStatus);
+      } catch (err) {
+        console.error('Booking save failed:', err);
+        showAlert('Não foi possível registrar o pedido. Verifique a conexão com o estúdio e tente novamente.');
+        return;
+      }
+
+      bookingState.knownBookingStatuses[newBooking.id] = 'pending';
+      localStorage.setItem(STORAGE_KEYS.lastClientBookingId, newBooking.id);
+      bookingState.lastCreatedId = newBooking.id;
+      document.getElementById('booking-form-container').classList.add('hidden');
+      document.getElementById('booking-success').classList.remove('hidden');
+      setBookingsData([newBooking, ...getBookings().filter((b) => b.id !== newBooking.id)]);
+      renderNotificationCenter();
+      lucide.createIcons();
+    }
+
+    function resetBookingFlow() {
+      bookingState.model = null;
+      bookingState.service = null;
+      bookingState.date = null;
+      bookingState.dateLabel = null;
+      bookingState.time = null;
+      document.getElementById('client-name').value = '';
+      document.getElementById('client-phone').value = '';
+      document.getElementById('booking-success').classList.add('hidden');
+      document.getElementById('booking-form-container').classList.remove('hidden');
+      renderStep1();
+      renderStep2();
+      renderCalendar();
+      renderTimeSlots();
+      goToStep(1);
+    }
+
+    // STUDIO MANAGEMENT DRAWER (PIN: 2026)
+    function openStudioDrawer() {
+      document.getElementById('studio-drawer-backdrop').classList.remove('hidden');
+      syncStudioGateView();
+      lucide.createIcons();
+    }
+
+    function closeStudioDrawer() {
+      document.getElementById('studio-drawer-backdrop').classList.add('hidden');
+      bookingState.reschedulingId = null;
+    }
+
+    function syncStudioGateView() {
+      const gate = document.getElementById('studio-pin-gate');
+      const content = document.getElementById('studio-manager-content');
+      if (bookingState.studioUnlocked) {
+        gate.classList.add('hidden');
+        content.classList.remove('hidden');
+        renderStudioAppointments();
+      } else {
+        gate.classList.remove('hidden');
+        content.classList.add('hidden');
+      }
+    }
+
+    async function unlockStudioPanel() {
+      const err = document.getElementById('studio-pin-error');
+      const email = document.getElementById('studio-login-email').value.trim();
+      const password = document.getElementById('studio-login-password').value;
+      if (!bookingState.cloudAuth) {
+        err.textContent = 'Configure a conexão Firebase antes de entrar.';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (!email || !password) {
+        err.textContent = 'Informe o e-mail e a senha.';
+        err.classList.remove('hidden');
+        return;
+      }
+      try {
+        const credential = await bookingState.cloudAuth.signInWithEmailAndPassword(email, password);
+        if (!credential.user || credential.user.uid !== ADMIN_UID) {
+          await bookingState.cloudAuth.signOut();
+          throw new Error('Esta conta não está autorizada para o painel.');
+        }
+        document.getElementById('studio-login-password').value = '';
+        err.classList.add('hidden');
+      } catch (e) {
+        err.textContent = e.code === 'auth/invalid-credential' ? 'E-mail ou senha incorretos.' : (e.message || 'Falha ao entrar. Verifique a conta e a conexão.');
+        err.classList.remove('hidden');
+      }
+    }
+
+    async function lockStudioPanel() {
+      bookingState.studioUnlocked = false;
+      bookingState.adminAuthReady = false;
+      bookingState.reschedulingId = null;
+      if (bookingState.cloudAuth && bookingState.cloudAuth.currentUser) await bookingState.cloudAuth.signOut();
+      syncStudioGateView();
+    }
+
+    async function studioConfirmBooking(id) {
+      const target = getBookings().find((b) => b.id === id);
+      if (!target) return;
+
+      const updatedPayload = {
+        status: 'confirmed',
+        updatedAt: 'Agendamento confirmado pela Mariana!'
+      };
+
+      if (bookingState.cloudActive && bookingState.cloudDb) {
+        await bookingState.cloudDb.ref(`marimanails/bookings/${id}`).update(updatedPayload);
+        await updatePublicBookingStatus(id, { ...target, ...updatedPayload });
+      } else {
+        const nextList = getBookings().map((b) => (b.id === id ? { ...b, ...updatedPayload } : b));
+        setBookingsData(nextList);
+        dispatchRealNotification({
+          bookingId: target.id,
+          title: 'Agendamento confirmado pela Mariana!',
+          detail: `${target.clientName} · ${target.dateLabel} às ${target.time} (${target.serviceName}).`,
+          badge: 'Confirmado',
+          tone: 'emerald'
+        });
+      }
+    }
+
+    async function studioDeclineBooking(id) {
+      const target = getBookings().find((b) => b.id === id);
+      if (!target) return;
+
+      const updatedPayload = {
+        status: 'declined',
+        updatedAt: 'Solicitação recusada pelo estúdio'
+      };
+
+      if (bookingState.cloudActive && bookingState.cloudDb) {
+        await bookingState.cloudDb.ref(`marimanails/bookings/${id}`).update(updatedPayload);
+        await updatePublicBookingStatus(id, { ...target, ...updatedPayload });
+      } else {
+        const nextList = getBookings().map((b) => (b.id === id ? { ...b, ...updatedPayload } : b));
+        setBookingsData(nextList);
+        dispatchRealNotification({
+          bookingId: target.id,
+          title: 'Solicitação não confirmada',
+          detail: `O horário de ${target.dateLabel} às ${target.time} para ${target.clientName} foi liberado.`,
+          badge: 'Recusado',
+          tone: 'rose'
+        });
+      }
+    }
+
+    function toggleRescheduleForm(id) {
+      bookingState.reschedulingId = bookingState.reschedulingId === id ? null : id;
+      renderStudioAppointments();
+    }
+
+    async function studioSaveReschedule(id) {
+      const dateInput = document.getElementById(`resched-date-${id}`);
+      const timeSelect = document.getElementById(`resched-time-${id}`);
+      if (!dateInput || !timeSelect || !dateInput.value) return;
+
+      const [y, m, d] = dateInput.value.split('-').map(Number);
+      const chosenDate = new Date(y, m - 1, d);
+      if (chosenDate.getDay() === 0) {
+        dispatchRealNotification({
+          bookingId: id,
+          title: 'Domingos indisponíveis',
+          detail: 'Escolha um dia de segunda a sábado para ajustar o horário.',
+          badge: 'Aviso',
+          tone: 'amber'
+        });
+        return;
+      }
+
+      const target = getBookings().find((b) => b.id === id);
+      if (!target) return;
+
+      const newDateLabel = formatDateLabelFromIso(dateInput.value);
+      const updatedPayload = {
+        date: dateInput.value,
+        dateLabel: newDateLabel,
+        time: timeSelect.value,
+        status: 'rescheduled',
+        updatedAt: `Horário ajustado para ${newDateLabel} às ${timeSelect.value}`
+      };
+
+      bookingState.reschedulingId = null;
+
+      if (bookingState.cloudActive && bookingState.cloudDb) {
+        await bookingState.cloudDb.ref(`marimanails/bookings/${id}`).update(updatedPayload);
+        await updatePublicBookingStatus(id, { ...target, ...updatedPayload });
+      } else {
+        const nextList = getBookings().map((b) => (b.id === id ? { ...b, ...updatedPayload } : b));
+        setBookingsData(nextList);
+        dispatchRealNotification({
+          bookingId: target.id,
+          title: 'Horário ajustado pelo estúdio',
+          detail: `${target.clientName} agora está agendado para ${newDateLabel} às ${timeSelect.value}.`,
+          badge: 'Ajustado',
+          tone: 'rosegold'
+        });
+      }
+    }
+
+    function renderStudioAppointments() {
+      const container = document.getElementById('studio-appointments-list');
+      if (!container) return;
+
+      const bookings = getBookings();
+      const minDate = new Date().toISOString().split('T')[0];
+
+      if (!bookings.length) {
+        container.innerHTML = `
+          <div class="p-6 rounded-2xl bg-obsidian/70 border border-rosegold/15 text-center">
+            <p class="font-serif text-xl text-offwhite">Nenhum pedido na agenda</p>
+            <p class="text-xs text-dusty mt-1">Quando uma cliente enviar uma solicitação no site, ela aparecerá aqui automaticamente.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = bookings.map((b) => {
+        const meta = getStatusMeta(b.status);
+        const isEditing = bookingState.reschedulingId === b.id;
+
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl bg-obsidian/85 border border-rosegold/20 space-y-3.5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] uppercase tracking-[0.16em] text-rosegold font-semibold">${b.id}</span>
+                  <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-medium ${meta.pillClass}">${meta.pill}</span>
+                </div>
+                <h4 class="font-serif text-xl text-offwhite mt-1">${b.clientName}</h4>
+                <p class="text-xs text-dusty">${b.clientPhone} · <strong class="text-offwhite">${b.model}</strong> — ${b.serviceName}</p>
+              </div>
+              <span class="font-serif text-xl text-rosegold font-semibold shrink-0">R$ ${b.price}</span>
+            </div>
+
+            <div class="flex items-center justify-between text-xs pt-2 border-t border-rosegold/10">
+              <span class="text-rosegold font-medium">${b.dateLabel} às ${b.time}</span>
+              <span class="text-dusty/80 text-[11px]">${b.updatedAt}</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="button" onclick="studioConfirmBooking('${b.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-200 text-xs font-medium transition-colors">
+                Confirmar
+              </button>
+              <button type="button" onclick="toggleRescheduleForm('${b.id}')" class="px-3.5 py-2 rounded-xl bg-rosegold/15 hover:bg-rosegold/25 border border-rosegold/35 text-rosegold text-xs font-medium transition-colors">
+                Ajustar Horário
+              </button>
+              <button type="button" onclick="studioDeclineBooking('${b.id}')" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/35 text-rose-200 text-xs font-medium transition-colors">
+                Recusar
+              </button>
+            </div>
+
+            ${isEditing ? `
+              <div class="p-3.5 rounded-xl bg-velvet border border-rosegold/30 space-y-3 mt-2">
+                <p class="text-[11px] uppercase tracking-[0.14em] text-rosegold font-semibold">Novo Dia e Horário</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <input type="date" id="resched-date-${b.id}" min="${minDate}" value="${b.date}" class="px-3 py-2 rounded-lg bg-obsidian border border-rosegold/25 text-offwhite text-xs" />
+                  <select id="resched-time-${b.id}" class="px-3 py-2 rounded-lg bg-obsidian border border-rosegold/25 text-offwhite text-xs">
+                    ${studioData.timeSlots.map((t) => `<option value="${t}" ${t === b.time ? 'selected' : ''}>${t}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="flex justify-end gap-2">
+                  <button type="button" onclick="toggleRescheduleForm('${b.id}')" class="px-3 py-1.5 rounded-lg text-xs text-dusty hover:text-offwhite">Cancelar</button>
+                  <button type="button" onclick="studioSaveReschedule('${b.id}')" class="btn-luxury px-4 py-1.5 rounded-lg text-xs">Salvar Ajuste</button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Initial Render
+    renderStep1();
+    renderStep2();
+    renderCalendar();
+    renderTimeSlots();
+    renderNotificationCenter();
+
+    // Always initialize Firebase for public visitors; localStorage is only an override.
+    connectFirebaseRealtime(getSavedFirebaseConfig());
+  </script>
+</body>
+</html>
